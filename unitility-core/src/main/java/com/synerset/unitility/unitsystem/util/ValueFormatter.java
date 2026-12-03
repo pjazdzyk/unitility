@@ -44,7 +44,12 @@ public class ValueFormatter {
         }
 
         // Round using HALF_EVEN
-        double rounded = Math.round(value / precision) * precision;
+        // Math.round() returns a long and saturates at Long.MAX_VALUE, so quotients at or above 2^52
+        // (already whole numbers) and non-finite values are passed through without rounding.
+        double quotient = value / precision;
+        double rounded = Double.isFinite(quotient) && Math.abs(quotient) < 0x1p52
+                ? Math.round(quotient) * precision
+                : value;
 
         StringBuilder pattern = new StringBuilder("#");
         if (decimalPlaces > 0) {

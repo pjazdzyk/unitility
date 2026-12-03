@@ -81,7 +81,10 @@ class ValueFormatterTest {
                 Arguments.of(-123.456, 0.1, "-123.5"),
                 Arguments.of(10, 0.1, "10"),
                 Arguments.of(10, 1, "10"),
-                Arguments.of(10, 0.01, "10")
+                Arguments.of(10, 0.01, "10"),
+                Arguments.of(1e20, 0.01, "100000000000000000000"),
+                Arguments.of(-1e20, 0.01, "-100000000000000000000"),
+                Arguments.of(Double.NaN, 0.01, "NaN")
         );
     }
 
