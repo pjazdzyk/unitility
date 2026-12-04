@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.3.1
+
+The first release on Maven Central to carry the 5.3.0 additions below, with one formatting fix.
+
+### Fixed
+
+- `ValueFormatter.toStringWithPrecision` no longer gives a wrong result for large values and non-finite values.
+  `Math.round` returns a `long`, so a quotient beyond its range saturated: `1e20` at precision `0.01` was printed as
+  `92233720368547760`, and `NaN` as `0`. Quotients of magnitude 2^52 and above are already whole numbers and are now
+  passed through unrounded, and `NaN` and infinities are printed as such. Values in the normal range format as before.
+  Contributed by @amalsaidov (#44).
+
 ## 5.3.0
 
 Two thermal resistances are added for insulation sizing, where a layer is described by its resistance per unit area or
