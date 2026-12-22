@@ -15,6 +15,12 @@ public enum LinearResistanceUnits implements LinearResistanceUnit {
     PSI_PER_100_FEET("psi/100ft", UnitDefinitions.PSI_PER_100_FEET),
     // Conventional inch of water (1000 kg/m³, standard gravity), NIST SP 811 App. B.8 2.490 889 E+02 Pa, per 100 ft.
     INCH_OF_WATER_PER_100_FEET("inH₂O/100ft", UnitDefinitions.INCH_OF_WATER_PER_100_FEET),
+    // Conventional foot of water per 100 ft: 12 conventional inches of water over 100 ft = 98.066 5 Pa/m exactly.
+    FOOT_OF_WATER_PER_100_FEET("ftH₂O/100ft", UnitDefinitions.FOOT_OF_WATER_PER_100_FEET),
+    // Millibar per metre: 100 Pa / 1 m = 100 Pa/m exactly.
+    MILLIBAR_PER_METER("mbar/m", UnitDefinitions.MILLIBAR_PER_METER),
+    // Conventional millimetre of water per metre: 9.806 65 Pa / 1 m = 9.806 65 Pa/m exactly.
+    MILLIMETRE_OF_WATER_PER_METER("mmH₂O/m", UnitDefinitions.MILLIMETRE_OF_WATER),
     // Inch of mercury at 32 °F (NIST SP 811 App. B.8, 3.386 38 E+03 Pa), not the conventional inch of mercury
     // (3.386 389 E+03 Pa), per 100 ft. A property-based unit: see UnitDefinitions.INCH_OF_MERCURY_PER_100_FEET.
     INCH_OF_MERCURY_PER_100_FEET("inHg/100ft", UnitDefinitions.INCH_OF_MERCURY_PER_100_FEET);

@@ -97,6 +97,30 @@ public class Pressure implements CalculableQuantity<PressureUnit, Pressure> {
         return new Pressure(value, PressureUnits.MILLIMETRE_OF_MERCURY_95);
     }
 
+    public static Pressure ofAtmosphere(double value) {
+        return new Pressure(value, PressureUnits.ATMOSPHERE);
+    }
+
+    public static Pressure ofPoundForcePerSquareFoot(double value) {
+        return new Pressure(value, PressureUnits.PSF);
+    }
+
+    public static Pressure ofKilogramForcePerSquareCentimetre(double value) {
+        return new Pressure(value, PressureUnits.KILOGRAM_FORCE_PER_SQUARE_CENTIMETRE);
+    }
+
+    public static Pressure ofInchOfMercury(double value) {
+        return new Pressure(value, PressureUnits.INCH_OF_MERCURY);
+    }
+
+    public static Pressure ofFootOfWater(double value) {
+        return new Pressure(value, PressureUnits.FOOT_OF_WATER);
+    }
+
+    public static Pressure ofMillimetreOfWater(double value) {
+        return new Pressure(value, PressureUnits.MILLIMETRE_OF_WATER);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -201,6 +225,30 @@ public class Pressure implements CalculableQuantity<PressureUnit, Pressure> {
         return toUnit(PressureUnits.MILLIMETRE_OF_MERCURY_95);
     }
 
+    public Pressure toAtmosphere() {
+        return toUnit(PressureUnits.ATMOSPHERE);
+    }
+
+    public Pressure toPoundForcePerSquareFoot() {
+        return toUnit(PressureUnits.PSF);
+    }
+
+    public Pressure toKilogramForcePerSquareCentimetre() {
+        return toUnit(PressureUnits.KILOGRAM_FORCE_PER_SQUARE_CENTIMETRE);
+    }
+
+    public Pressure toInchOfMercury() {
+        return toUnit(PressureUnits.INCH_OF_MERCURY);
+    }
+
+    public Pressure toFootOfWater() {
+        return toUnit(PressureUnits.FOOT_OF_WATER);
+    }
+
+    public Pressure toMillimetreOfWater() {
+        return toUnit(PressureUnits.MILLIMETRE_OF_WATER);
+    }
+
     // Get value in target unit
     public double getInPascals() {
         return getInUnit(PressureUnits.PASCAL);
@@ -264,6 +312,30 @@ public class Pressure implements CalculableQuantity<PressureUnit, Pressure> {
 
     public double getInMillimetreOfMercury95() {
         return getInUnit(PressureUnits.MILLIMETRE_OF_MERCURY_95);
+    }
+
+    public double getInAtmospheres() {
+        return getInUnit(PressureUnits.ATMOSPHERE);
+    }
+
+    public double getInPoundForcePerSquareFoot() {
+        return getInUnit(PressureUnits.PSF);
+    }
+
+    public double getInKilogramForcePerSquareCentimetres() {
+        return getInUnit(PressureUnits.KILOGRAM_FORCE_PER_SQUARE_CENTIMETRE);
+    }
+
+    public double getInInchOfMercury() {
+        return getInUnit(PressureUnits.INCH_OF_MERCURY);
+    }
+
+    public double getInFootOfWater() {
+        return getInUnit(PressureUnits.FOOT_OF_WATER);
+    }
+
+    public double getInMillimetreOfWater() {
+        return getInUnit(PressureUnits.MILLIMETRE_OF_WATER);
     }
 
     @Override

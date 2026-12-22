@@ -40,6 +40,10 @@ public class SpecificEnthalpy implements CalculableQuantity<SpecificEnthalpyUnit
         return new SpecificEnthalpy(value, SpecificEnthalpyUnits.BTU_PER_POUND);
     }
 
+    public static SpecificEnthalpy ofMegaJoulesPerKilogram(double value) {
+        return new SpecificEnthalpy(value, SpecificEnthalpyUnits.MEGAJOULE_PER_KILOGRAM);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -92,6 +96,10 @@ public class SpecificEnthalpy implements CalculableQuantity<SpecificEnthalpyUnit
         return toUnit(SpecificEnthalpyUnits.BTU_PER_POUND);
     }
 
+    public SpecificEnthalpy toMegaJoulesPerKilogram() {
+        return toUnit(SpecificEnthalpyUnits.MEGAJOULE_PER_KILOGRAM);
+    }
+
     // Get value in target unit
     public double getInJoulesPerKiloGram() {
         return getInUnit(SpecificEnthalpyUnits.JOULE_PER_KILOGRAM);
@@ -103,6 +111,10 @@ public class SpecificEnthalpy implements CalculableQuantity<SpecificEnthalpyUnit
 
     public double getInBTUsPerPound() {
         return getInUnit(SpecificEnthalpyUnits.BTU_PER_POUND);
+    }
+
+    public double getInMegaJoulesPerKilogram() {
+        return getInUnit(SpecificEnthalpyUnits.MEGAJOULE_PER_KILOGRAM);
     }
 
     @Override

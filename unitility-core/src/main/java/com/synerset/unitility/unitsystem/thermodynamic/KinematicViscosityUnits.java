@@ -9,7 +9,10 @@ import java.util.function.DoubleUnaryOperator;
 
 public enum KinematicViscosityUnits implements KinematicViscosityUnit {
     SQUARE_METER_PER_SECOND("m²/s", 1.0),
-    SQUARE_FOOT_PER_SECOND("ft²/s", UnitDefinitions.SQUARE_FOOT);
+    SQUARE_FOOT_PER_SECOND("ft²/s", UnitDefinitions.SQUARE_FOOT),
+    // Square millimetre per second: 1E-6 m²/s, and a centistoke is exactly 1 mm²/s = 1E-6 m²/s.
+    SQUARE_MILLIMETRE_PER_SECOND("mm²/s", 1.0E-6),
+    CENTISTOKES("cSt", 1.0E-6);
 
     private final String symbol;
     private final DoubleUnaryOperator toBaseConverter;

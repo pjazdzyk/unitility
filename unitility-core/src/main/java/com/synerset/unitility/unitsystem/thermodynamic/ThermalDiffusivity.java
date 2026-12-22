@@ -37,6 +37,10 @@ public class ThermalDiffusivity implements CalculableQuantity<ThermalDiffusivity
         return new ThermalDiffusivity(value, ThermalDiffusivityUnits.SQUARE_FEET_PER_SECOND);
     }
 
+    public static ThermalDiffusivity ofSquareMillimetresPerSecond(double value) {
+        return new ThermalDiffusivity(value, ThermalDiffusivityUnits.SQUARE_MILLIMETRE_PER_SECOND);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -85,6 +89,10 @@ public class ThermalDiffusivity implements CalculableQuantity<ThermalDiffusivity
         return toUnit(ThermalDiffusivityUnits.SQUARE_FEET_PER_SECOND);
     }
 
+    public ThermalDiffusivity toSquareMillimetresPerSecond() {
+        return toUnit(ThermalDiffusivityUnits.SQUARE_MILLIMETRE_PER_SECOND);
+    }
+
     // Get value in target unit
     public double getInSquareMetersPerSecond() {
         return getInUnit(ThermalDiffusivityUnits.SQUARE_METER_PER_SECOND);
@@ -92,6 +100,10 @@ public class ThermalDiffusivity implements CalculableQuantity<ThermalDiffusivity
 
     public double getInSquareFeetPerSecond() {
         return getInUnit(ThermalDiffusivityUnits.SQUARE_FEET_PER_SECOND);
+    }
+
+    public double getInSquareMillimetresPerSecond() {
+        return getInUnit(ThermalDiffusivityUnits.SQUARE_MILLIMETRE_PER_SECOND);
     }
 
     @Override

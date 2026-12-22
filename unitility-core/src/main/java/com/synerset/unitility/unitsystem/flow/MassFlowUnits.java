@@ -11,8 +11,12 @@ public enum MassFlowUnits implements MassFlowUnit {
 
     KILOGRAM_PER_SECOND("kg/s", 1.0),
     KILOGRAM_PER_HOUR("kg/h", UnitDefinitions.PER_HOUR),
+    KILOGRAM_PER_MINUTE("kg/min", UnitDefinitions.PER_MINUTE),
     TONNE_PER_HOUR("t/h", UnitDefinitions.TONNE_PER_HOUR),
-    POUND_PER_SECOND("lb/s", UnitDefinitions.POUND);
+    POUND_PER_SECOND("lb/s", UnitDefinitions.POUND),
+    POUND_PER_MINUTE("lb/min", UnitDefinitions.POUND_PER_MINUTE),
+    POUND_PER_HOUR("lb/h", UnitDefinitions.POUND_PER_HOUR),
+    GRAM_PER_SECOND("g/s", 1.0E-3);
 
     private final String symbol;
     private final DoubleUnaryOperator toBaseConverter;
@@ -60,7 +64,13 @@ public enum MassFlowUnits implements MassFlowUnit {
         String requestedSymbol = unifySymbol(rawSymbol);
         for (MassFlowUnit unit : values()) {
             String currentSymbol = unifySymbol(unit.getSymbol());
-            if (currentSymbol.equalsIgnoreCase(requestedSymbol)) {
+            // The pound is written lbm in engineering data, and pounds per hour is written pph. The comparison is
+            // against the unified symbol, in which "/" has become "p".
+            boolean isPoundSpelling = (unit == POUND_PER_SECOND && requestedSymbol.equalsIgnoreCase("lbmps"))
+                    || (unit == POUND_PER_MINUTE && requestedSymbol.equalsIgnoreCase("lbmpmin"))
+                    || (unit == POUND_PER_HOUR && (requestedSymbol.equalsIgnoreCase("lbmph")
+                                                   || requestedSymbol.equalsIgnoreCase("pph")));
+            if (currentSymbol.equalsIgnoreCase(requestedSymbol) || isPoundSpelling) {
                 return unit;
             }
         }

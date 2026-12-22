@@ -138,6 +138,8 @@ final class GoldenTable {
         exact("DistanceUnits.YARD", "0.9144", null, "[S1] yard 9.144 E-01 exact");
         exact("DistanceUnits.DECAMETER", "10", null, SI);
         exact("DistanceUnits.HECTOMETER", "100", null, SI);
+        exact("DistanceUnits.MICROMETER", "1E-6", null, "[SI] micro");
+        exact("DistanceUnits.MIL", "0.001 * 0.0254", "2.54E-05", "[DEF-UNVERIFIED] a mil is 0.001 inch; [S1] inch");
         exact("DistanceUnits.DATAMILE", "6000 * 0.3048", null,
                 "[DEF-UNVERIFIED] data mile = 6000 ft, no primary source; [S1] foot");
 
@@ -193,6 +195,7 @@ final class GoldenTable {
         exact("VolumeUnits.CUBIC_CENTIMETER", "1E-6", null, SI);
         exact("VolumeUnits.CUBIC_DECIMETER", "1E-3", null, SI);
         exact("VolumeUnits.CUBIC_FOOT", FT3, "2.831685E-02", "[S1] foot");
+        exact("VolumeUnits.CUBIC_INCH", IN3, "1.638706E-05", "[S1] inch");
         exact("VolumeUnits.LITRE", "1E-3", null, "[S1-T6] 1 L = 10⁻³ m³");
         exact("VolumeUnits.HECTOLITRE", "0.1", null, "[S1-T6] litre; [SI] hecto");
         exact("VolumeUnits.MILLILITRE", "1E-6", null, "[S1-T6] litre; [SI] milli");
@@ -263,10 +266,15 @@ final class GoldenTable {
         // --- Flow ---
         base("MassFlowUnits.KILOGRAM_PER_SECOND");
         exact("MassFlowUnits.KILOGRAM_PER_HOUR", "1 / 3600", null, "[S1-T6] hour");
+        exact("MassFlowUnits.KILOGRAM_PER_MINUTE", "1 / 60", null, "[S1-T6] minute");
         exact("MassFlowUnits.TONNE_PER_HOUR", "1000 / 3600", null, "[S1-T6] tonne, hour");
         exact("MassFlowUnits.POUND_PER_SECOND", "0.45359237", "4.535924E-01", "[S1] pound");
+        exact("MassFlowUnits.POUND_PER_MINUTE", "0.45359237 / 60", "7.559873E-03", "[S1] pound; [S1-T6] minute");
+        exact("MassFlowUnits.POUND_PER_HOUR", "0.45359237 / 3600", null, "[S1] pound; [S1-T6] hour");
+        exact("MassFlowUnits.GRAM_PER_SECOND", "1E-3", null, SI);
 
         base("MassFluxUnits.KILOGRAM_PER_SQUARE_METER_SECOND");
+        exact("MassFluxUnits.KILOGRAM_PER_SQUARE_METER_HOUR", "1 / 3600", null, "[S1-T6] hour");
         exact("MassFluxUnits.GRAM_PER_SQUARE_METER_SECOND", "1E-3", null, SI);
         exact("MassFluxUnits.POUND_PER_SQUARE_FOOT_SECOND", "0.45359237 / (0.3048 * 0.3048)", "4.882428",
                 "[S1] pound, foot");
@@ -280,15 +288,23 @@ final class GoldenTable {
         exact("NormalVolumetricFlowUnits.NORMAL_LITERS_PER_MINUTE", "1E-3 / 60", null, "[S1-T6] litre, minute");
         exact("NormalVolumetricFlowUnits.STANDARD_CUBIC_METERS_PER_HOUR", "273.15 / 288.15 / 3600", null,
                 STD_CONDITIONS + "[S1-T6] hour");
+        exact("NormalVolumetricFlowUnits.STANDARD_CUBIC_METERS_PER_MINUTE", "273.15 / 288.15 / 60", null,
+                STD_CONDITIONS + "[S1-T6] minute");
+        exact("NormalVolumetricFlowUnits.STANDARD_CUBIC_METERS_PER_SECOND", "273.15 / 288.15", null,
+                STD_CONDITIONS);
         exact("NormalVolumetricFlowUnits.STANDARD_LITERS_PER_MINUTE", "1E-3 * 273.15 / 288.15 / 60", null,
                 STD_CONDITIONS + "[S1-T6] litre, minute");
         exact("NormalVolumetricFlowUnits.STANDARD_CUBIC_FEET_PER_MINUTE",
                 FT3 + " * 273.15 / ((60 + 459.67) / 1.8) / 60", null, STD_CONDITIONS + "[S1] foot");
+        exact("NormalVolumetricFlowUnits.STANDARD_CUBIC_FEET_PER_HOUR",
+                FT3 + " * 273.15 / ((60 + 459.67) / 1.8) / 3600", null, STD_CONDITIONS + "[S1] foot");
 
         base("VolumetricFlowUnits.CUBIC_METERS_PER_SECOND");
         exact("VolumetricFlowUnits.CUBIC_METERS_PER_MINUTE", "1 / 60", null, "[S1-T6] minute");
         exact("VolumetricFlowUnits.CUBIC_METERS_PER_HOUR", "1 / 3600", null, "[S1-T6] hour");
         exact("VolumetricFlowUnits.CUBIC_FEET_PER_MINUTE", FT3 + " / 60", "4.719474E-04", "[S1] foot; minute");
+        exact("VolumetricFlowUnits.CUBIC_FEET_PER_SECOND", FT3, "2.831685E-02", "[S1] foot");
+        exact("VolumetricFlowUnits.CUBIC_FEET_PER_HOUR", FT3 + " / 3600", "7.865791E-06", "[S1] foot; [S1-T6] hour");
         exact("VolumetricFlowUnits.LITRE_PER_SECOND", "1E-3", null, "[S1-T6] litre");
         exact("VolumetricFlowUnits.LITRE_PER_MINUTE", "1E-3 / 60", null, "[S1-T6] litre, minute");
         exact("VolumetricFlowUnits.LITRE_PER_HOUR", "1E-3 / 3600", null, "[S1-T6] litre, hour");
@@ -305,6 +321,8 @@ final class GoldenTable {
         exact("HumidityRatioUnits.GRAM_PER_KILOGRAM", "1E-3", null, SI);
         exact("HumidityRatioUnits.POUND_PER_POUND", "0.45359237 / 0.45359237", null,
                 "[S0] a mass ratio has no factor, lb/lb = kg/kg. Was 1/2.2046 in 4.1.0");
+        exact("HumidityRatioUnits.GRAIN_PER_POUND", "0.45359237 / 7000 / 0.45359237", "1.428571E-04",
+                "[S1] grain 6.479 891 E-05 kg exact; [S2] 7000 grains = 1 pound, so gr/lb = 1/7000");
         base("RelativeHumidityUnits.DECIMAL");
         exact("RelativeHumidityUnits.PERCENT", "0.01", null, "[S0] 1 % = 0.01");
 
@@ -342,6 +360,13 @@ final class GoldenTable {
         exact("LinearResistanceUnits.INCH_OF_WATER_PER_100_FEET", "25.4 * 9.80665 / (100 * 0.3048)",
                 "249.0889 / 30.48", "[S1] millimeter of water, conventional 9.806 65 Pa exact (so an inch is 25.4 "
                         + "of them), inch of water, conventional 2.490 889 E+02; foot. Was 8.16722 in 4.1.0");
+        exact("LinearResistanceUnits.FOOT_OF_WATER_PER_100_FEET", "12 * 25.4 * 9.80665 / (100 * 0.3048)",
+                "9.80665E+01", "[S1] millimeter of water, conventional 9.806 65 Pa exact; foot. A foot of water over "
+                        + "100 ft is 12 inches of water over 100 ft = 98.0665 Pa/m exactly");
+        exact("LinearResistanceUnits.MILLIBAR_PER_METER", "1E5 / 1000", "100",
+                "[S1-T9] bar; [SI] milli. 1 mbar/m = 100 Pa/m exactly");
+        exact("LinearResistanceUnits.MILLIMETRE_OF_WATER_PER_METER", "0.001 * 1000 * 9.80665", "9.80665E+00",
+                "[S1] millimeter of water, conventional 9.806 65 Pa exact");
         published("LinearResistanceUnits.INCH_OF_MERCURY_PER_100_FEET", "3386.38 / (100 * 0.3048)",
                 "[S1] inch of mercury (32 °F) 3.386 38 E+03 Pa, a property-based unit (fn 12)");
         base("SpecificFanPowerUnits.WATT_PER_CUBIC_METER_PER_SECOND");
@@ -396,6 +421,8 @@ final class GoldenTable {
         exact("CubicExpansionCoefficientUnits.INVERSE_FAHRENHEIT", "1.8", null, "[S1] °F interval = K/1.8");
 
         base("DensityUnits.KILOGRAM_PER_CUBIC_METER");
+        exact("DensityUnits.GRAM_PER_CUBIC_CENTIMETER", "0.001 / 1E-6", "1E+03", "[SI] centi; gram");
+        exact("DensityUnits.KILOGRAM_PER_LITRE", "1 / 0.001", "1E+03", "[S1-T6] litre");
         exact("DensityUnits.POUND_PER_CUBIC_FOOT", "0.45359237 / " + FT3, "1.601846E+01", "[S1] pound, foot");
         exact("DensityUnits.POUND_PER_CUBIC_INCH", "0.45359237 / " + IN3, "2.767990E+04", "[S1] pound, inch");
         exact("DensityUnits.POUND_PER_GALLON_US", "0.45359237 / " + US_GAL, "1.198264E+02",
@@ -403,6 +430,13 @@ final class GoldenTable {
 
         base("DynamicViscosityUnits.KILOGRAM_PER_METER_SECOND");
         exact("DynamicViscosityUnits.PASCAL_SECOND", "1", null, "[S0] Pa·s = kg/(m·s)");
+        exact("DynamicViscosityUnits.MILLIPASCAL_SECOND", "1E-3", null, "[SI] milli");
+        exact("DynamicViscosityUnits.CENTIPOISE", "0.1 / 100", "1E-03", "[S1] poise 1.0 E-01 exact; [SI] centi. "
+                + "1 cP = 1 mPa·s exactly");
+        exact("DynamicViscosityUnits.MICROPASCAL_SECOND", "1E-6", null, "[SI] micro");
+        exact("DynamicViscosityUnits.POUND_PER_FOOT_SECOND", "0.45359237 / 0.3048", "1.488164", "[S1] pound, foot");
+        exact("DynamicViscosityUnits.POUND_PER_FOOT_HOUR", "0.45359237 / 0.3048 / 3600", null,
+                "[S1] pound, foot; [S1-T6] hour");
         exact("DynamicViscosityUnits.POISE", "0.1", null, "[S1] poise 1.0 E-01 exact");
 
         base("EnergyDensityUnits.JOULE_PER_CUBIC_METER");
@@ -420,11 +454,15 @@ final class GoldenTable {
         exact("EnergyUnits.MILLIJOULE", "1E-3", null, SI);
         exact("EnergyUnits.KILOJOULE", "1E3", null, SI);
         exact("EnergyUnits.MEGAJOULE", "1E6", null, SI);
+        exact("EnergyUnits.GIGAJOULE", "1E9", null, SI);
         exact("EnergyUnits.BTU", "1055.05585262", null, "[S1] fn 9, Btu_IT = 1.055 055 852 62 kJ exactly");
+        exact("EnergyUnits.KILO_BTU", "1000 * 1055.05585262", "1.055056E+06",
+                "[S1] fn 9 Btu_IT; thousand Btu");
         exact("EnergyUnits.CALORIE", "4.1868", null, "[S1] calorie_IT 4.1868 exact");
         exact("EnergyUnits.KILOCALORIE", "4186.8", null, "[S1] kilocalorie_IT 4.1868 E+03 exact");
         exact("EnergyUnits.WATT_HOUR", "3600", null, "[S1] watt hour 3.6 E+03 exact");
         exact("EnergyUnits.KILOWATT_HOUR", "3.6E6", null, "[S1] kilowatt hour 3.6 E+06 exact");
+        exact("EnergyUnits.MEGAWATT_HOUR", "1E6 * 3600", "3.6E+09", "[S1] watt hour; [SI] mega");
 
         base("HeatCapacityUnits.JOULES_PER_KELVIN");
         exact("HeatCapacityUnits.KILOJOULES_PER_KELVIN", "1E3", null, SI);
@@ -477,6 +515,9 @@ final class GoldenTable {
         base("KinematicViscosityUnits.SQUARE_METER_PER_SECOND");
         exact("KinematicViscosityUnits.SQUARE_FOOT_PER_SECOND", "0.3048 * 0.3048", null,
                 "[S1] square foot per second 9.290 304 E-02 exact");
+        exact("KinematicViscosityUnits.SQUARE_MILLIMETRE_PER_SECOND", "1E-6", null, "[SI] micro");
+        exact("KinematicViscosityUnits.CENTISTOKES", "1E-6", null,
+                "[S1] stokes 1.0 E-04 m²/s (1 cm²/s), exact; [SI] centi. 1 cSt = 1 mm²/s exactly");
 
         base("LinearHeatFluxUnits.WATTS_PER_METER");
         exact("LinearHeatFluxUnits.KILOWATTS_PER_METER", "1E3", null, SI);
@@ -518,6 +559,12 @@ final class GoldenTable {
         exact("PowerUnits.BTU_PER_HOUR", "1055.05585262 / 3600", "2.930711E-01", "[S1] fn 9 Btu_IT; hour");
         exact("PowerUnits.HORSE_POWER", "550 * 0.3048 * 4.4482216152605", "7.456999E+02",
                 "[S1] horsepower (550 ft·lbf/s); foot; fn 23 pound-force");
+        exact("PowerUnits.KILO_BTU_PER_HOUR", "1000 * 1055.05585262 / 3600", "2.930711E+02",
+                "[S1] fn 9 Btu_IT; hour; thousand Btu. MBH is this unit");
+        exact("PowerUnits.TON_OF_REFRIGERATION", "12000 * 1055.05585262 / 3600", "3.516853E+03",
+                "[DEF-UNVERIFIED] ton of refrigeration = 12 000 Btu_IT/h; [S1] fn 9 Btu_IT");
+        exact("PowerUnits.KILOCALORIE_PER_HOUR", "1000 * 4.1868 / 3600", "1.163",
+                "[S1] kilocalorie_IT 4.1868 E+03 exact; [S1-T6] hour");
 
         base("PressureCoefficientUnits.PASCAL_PER_KELVIN");
         exact("PressureCoefficientUnits.KILOPASCAL_PER_KELVIN", "1E3", null, SI);
@@ -535,6 +582,13 @@ final class GoldenTable {
         exact("PressureUnits.MILLIBAR", "100", null, "[S1-T9] bar; [SI] milli");
         exact("PressureUnits.TORR", "101325 / 760", "1.333224E+02", "[S1] torr = (101 325/760) Pa");
         exact("PressureUnits.PSI", PSI, "6.894757E+03", "[S1] fn 23 pound-force; inch");
+        exact("PressureUnits.ATMOSPHERE", "101325", null, "[S1] standard atmosphere 1.013 25 E+05 Pa exact");
+        exact("PressureUnits.PSF", PSF, "4.788026E+01", "[S1] pound-force per square foot 4.788 026 E+01 Pa");
+        exact("PressureUnits.KILOGRAM_FORCE_PER_SQUARE_CENTIMETRE", "9.80665 * 10000", "9.80665E+04",
+                "[S1] kilogram-force 9.806 65 N exact; [SI] centi. 98 066.5 Pa exactly");
+        exact("PressureUnits.INCH_OF_MERCURY", "0.0254 * 13595.1 * 9.80665", "3.386389E+03",
+                "[DEF-UNVERIFIED] conventional inch of mercury: conventional density 13595.1 kg/m³ is a convention; "
+                        + "[S1] inch of mercury (conventional) 3.386 389 E+03 Pa, inch, standard gravity");
         published("PressureUnits.METRE_OF_WATER_10", "999.70247 * 9.80665",
                 "[S5] water 999.70247 kg/m³ at 10 °C, 1 atm; [S1] standard gravity. Was 999.5457 kg/m³ in 4.1.0");
         published("PressureUnits.METRE_OF_WATER_60", "983.19582 * 9.80665",
@@ -548,9 +602,14 @@ final class GoldenTable {
         published("PressureUnits.INCH_OF_WATER_10", "0.0254 * 999.70247 * 9.80665",
                 "[S5] water 999.70247 kg/m³ at 10 °C, 1 atm, the basis of the bare mH₂O; [S1] standard gravity and "
                         + "inch. Not the conventional inch of water (1000 kg/m³, 249.0889 Pa), which is 0.030 % higher");
+        exact("PressureUnits.FOOT_OF_WATER", "12 * 25.4 * 9.80665", "2.989067E+03",
+                "[S1] millimeter of water, conventional 9.806 65 Pa exact, so a foot of water is 304.8 of them");
+        exact("PressureUnits.MILLIMETRE_OF_WATER", "0.001 * 1000 * 9.80665", "9.80665E+00",
+                "[S1] millimeter of water, conventional 9.806 65 Pa exact");
 
         base("SpecificEnthalpyUnits.JOULE_PER_KILOGRAM");
         exact("SpecificEnthalpyUnits.KILOJOULE_PER_KILOGRAM", "1E3", null, SI);
+        exact("SpecificEnthalpyUnits.MEGAJOULE_PER_KILOGRAM", "1E6", null, SI);
         exact("SpecificEnthalpyUnits.BTU_PER_POUND", "2326", null, "[S1] Btu_IT per pound 2.326 E+03 exact");
 
         base("SpecificEntropyUnits.JOULE_PER_KILOGRAM_KELVIN");
@@ -589,6 +648,9 @@ final class GoldenTable {
         base("TemperatureUnits.KELVIN");
         affine("TemperatureUnits.CELSIUS", "1", "273.15", "[S1] T/K = t/°C + 273.15");
         affine("TemperatureUnits.FAHRENHEIT", "1 / 1.8", "459.67 / 1.8", "[S1] T/K = (t/°F + 459.67)/1.8");
+        exact("TemperatureUnits.RANKINE", "1 / 1.8", null,
+                "[S0] an absolute rankine degree is the same size as a Fahrenheit one and its zero is absolute zero: "
+                        + "K = °R × 5/9, with no ice-point offset");
 
         base("TemperatureDifferenceUnits.KELVIN");
         exact("TemperatureDifferenceUnits.CELSIUS", "1", null,
@@ -611,6 +673,7 @@ final class GoldenTable {
         base("ThermalDiffusivityUnits.SQUARE_METER_PER_SECOND");
         exact("ThermalDiffusivityUnits.SQUARE_FEET_PER_SECOND", "0.3048 * 0.3048", null,
                 "[S1] square foot per second 9.290 304 E-02 exact");
+        exact("ThermalDiffusivityUnits.SQUARE_MILLIMETRE_PER_SECOND", "1E-6", null, "[SI] micro");
 
         base("VapourQualityUnits.FRACTION");
         exact("VapourQualityUnits.PERCENT", "0.01", null, "[S0] 1 % = 0.01");

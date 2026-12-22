@@ -79,6 +79,14 @@ public class Thickness implements CalculableQuantity<DistanceUnit, Thickness> {
         return new Thickness(value, DistanceUnits.DATAMILE);
     }
 
+    public static Thickness ofMicrometers(double value) {
+        return new Thickness(value, DistanceUnits.MICROMETER);
+    }
+
+    public static Thickness ofMils(double value) {
+        return new Thickness(value, DistanceUnits.MIL);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -167,6 +175,14 @@ public class Thickness implements CalculableQuantity<DistanceUnit, Thickness> {
         return toUnit(DistanceUnits.DATAMILE);
     }
 
+    public Thickness toMicrometer() {
+        return toUnit(DistanceUnits.MICROMETER);
+    }
+
+    public Thickness toMil() {
+        return toUnit(DistanceUnits.MIL);
+    }
+
     // Get value in target unit
     public double getInMeters() {
         return getInUnit(DistanceUnits.METER);
@@ -214,6 +230,14 @@ public class Thickness implements CalculableQuantity<DistanceUnit, Thickness> {
 
     public double getInDataMiles() {
         return getInUnit(DistanceUnits.DATAMILE);
+    }
+
+    public double getInMicrometers() {
+        return getInUnit(DistanceUnits.MICROMETER);
+    }
+
+    public double getInMils() {
+        return getInUnit(DistanceUnits.MIL);
     }
 
     public static Thickness of(PhysicalQuantity<? extends DistanceUnit> distanceType) {

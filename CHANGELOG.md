@@ -1,5 +1,45 @@
 # Changelog
 
+## 5.4.0
+
+The engineering units this library was missing: pressure in the units of manometers and cooling towers, flow and
+power in the units of ventilation and refrigeration datasheets, viscosity in the units of oil data, and the lengths
+of shop drawings. Every factor is built from the same exact definitions the library already carries. No conversion
+factor of an existing unit changes, and `mH₂O` keeps its present meaning (the 10 °C metre of water).
+
+### Added
+
+- Pressure (`PressureUnits`): `atm` (101325 Pa), `psf` (47.88026 Pa), `kgf/cm²` (98066.5 Pa), the conventional
+  `inHg` (0.0254 m × 13595.1 kg/m³ × 9.80665 m/s² = 3386.389 Pa, not the 32 °F inch already in `inHg/100ft`),
+  `ftH₂O` (12 × inH₂O = 2989.067 Pa, read also from `ftWC` and `ftWG`) and `mmH₂O` (9.80665 Pa, read also from
+  `mmWC` and `mmWG`), each with its `of…`, `to…` and `getIn…` on `Pressure`.
+- LinearResistance (`LinearResistanceUnits`): `ftH₂O/100ft` (98.0665 Pa/m), `mbar/m` (100 Pa/m) and `mmH₂O/m`
+  (9.80665 Pa/m).
+- MassFlow (`MassFlowUnits`): `lb/h`, `lb/min`, `kg/min` and `g/s`, read also from `lbm/h`, `lbm/min`, `lbm/s`
+  and `pph` (pounds per hour).
+- MassFlux (`MassFluxUnits`): `kg/(m²·h)`.
+- VolumetricFlow (`VolumetricFlowUnits`): `ft³/s` and `ft³/h`, read also from `cfs` and `cfh`.
+- NormalVolumetricFlow (`NormalVolumetricFlowUnits`): `scfh`, `Sm³/min` and `Sm³/s`, on the same reference
+  states as `scfm` and `Sm³/h`.
+- Power (`PowerUnits`): `kBTU/h`, read also from `MBH`; `TR`, the ton of refrigeration (12000 Btu_IT/h =
+  3516.853 W), read also from `tonR` and `RT`; and `kcal/h` (1.163 W), on the calorie the library already uses.
+- Energy (`EnergyUnits`): `GJ`, `MWh` (3.6 GJ) and `kBTU`.
+- DynamicViscosity (`DynamicViscosityUnits`): `mPa·s`, `cP` (the same scale), `µPa·s`, `lb/(ft·s)` and
+  `lb/(ft·h)`.
+- KinematicViscosity (`KinematicViscosityUnits`): `mm²/s` and `cSt` (the same scale); ThermalDiffusivity
+  (`ThermalDiffusivityUnits`): `mm²/s`.
+- Temperature (`TemperatureUnits`): `°R`, absolute, K = °R × 5/9.
+- HumidityRatio (`HumidityRatioUnits`): `gr/lb`, grain per pound, 1/7000 exactly.
+- Density (`DensityUnits`): `g/cm³` and `kg/l` (both 1000 kg/m³).
+- SpecificEnthalpy (`SpecificEnthalpyUnits`): `MJ/kg`.
+- Volume (`VolumeUnits`): `in³`.
+- The shared distance units (`DistanceUnits`, so on `Distance`, `Length`, `Width`, `Height`, `Diameter`,
+  `Thickness` and `Perimeter`): `µm` (read also from `um`) and `mil` (0.001 in, read also from `thou`).
+
+A gauge unit (`psig`, `barg`) stays refused, because a unit never carries a reference pressure; a bare `ton`
+stays refused, because it is a mass or a cooling power; and `therm` stays out, because its US and EC
+definitions differ.
+
 ## 5.3.1
 
 The first release on Maven Central to carry the 5.3.0 additions below, with one formatting fix.

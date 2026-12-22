@@ -13,6 +13,7 @@ public enum VolumeUnits implements VolumeUnit {
     CUBIC_CENTIMETER("cm³", 1.0E-6),
     CUBIC_DECIMETER("dm³", 1.0E-3),
     CUBIC_FOOT("ft³", UnitDefinitions.CUBIC_FOOT),
+    CUBIC_INCH("in³", UnitDefinitions.CUBIC_INCH),
     LITRE("l", UnitDefinitions.LITRE),
     HECTOLITRE("hl", 0.1),
     MILLILITRE("ml", 1.0E-6),

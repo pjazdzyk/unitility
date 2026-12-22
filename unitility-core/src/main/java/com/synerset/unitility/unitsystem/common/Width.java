@@ -83,6 +83,14 @@ public class Width implements CalculableQuantity<DistanceUnit, Width> {
         return Width.of(distanceType.getValue(), distanceType.getUnit());
     }
 
+    public static Width ofMicrometers(double value) {
+        return new Width(value, DistanceUnits.MICROMETER);
+    }
+
+    public static Width ofMils(double value) {
+        return new Width(value, DistanceUnits.MIL);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -171,6 +179,14 @@ public class Width implements CalculableQuantity<DistanceUnit, Width> {
         return toUnit(DistanceUnits.DATAMILE);
     }
 
+    public Width toMicrometer() {
+        return toUnit(DistanceUnits.MICROMETER);
+    }
+
+    public Width toMil() {
+        return toUnit(DistanceUnits.MIL);
+    }
+
     // Get value in target unit
     public double getInMeters() {
         return getInUnit(DistanceUnits.METER);
@@ -218,6 +234,14 @@ public class Width implements CalculableQuantity<DistanceUnit, Width> {
 
     public double getInDataMiles() {
         return getInUnit(DistanceUnits.DATAMILE);
+    }
+
+    public double getInMicrometers() {
+        return getInUnit(DistanceUnits.MICROMETER);
+    }
+
+    public double getInMils() {
+        return getInUnit(DistanceUnits.MIL);
     }
 
     @Override

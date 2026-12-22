@@ -13,11 +13,16 @@ public enum EnergyUnits implements EnergyUnit {
     MILLIJOULE("mJ", 1.0E-3),
     KILOJOULE("kJ", 1.0E3),
     MEGAJOULE("MJ", 1.0E6),
+    GIGAJOULE("GJ", 1.0E9),
     BTU("BTU", UnitDefinitions.BTU_IT),
+    // kBTU: 1000 × Btu_IT = 1 055 055.852 62 J exactly.
+    KILO_BTU("kBTU", UnitDefinitions.KILO_BTU),
     CALORIE("cal", UnitDefinitions.CALORIE_IT),
     KILOCALORIE("kcal", UnitDefinitions.KILOCALORIE_IT),
     WATT_HOUR("Wh", UnitDefinitions.WATT_HOUR),
-    KILOWATT_HOUR("kWh", UnitDefinitions.KILOWATT_HOUR);
+    KILOWATT_HOUR("kWh", UnitDefinitions.KILOWATT_HOUR),
+    // MWh: 1000 × watt hour = 3.6 E+09 J exactly.
+    MEGAWATT_HOUR("MWh", UnitDefinitions.MEGAWATT_HOUR);
 
     private final String symbol;
     private final DoubleUnaryOperator toBaseConverter;

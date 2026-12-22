@@ -65,6 +65,18 @@ public class Energy implements CalculableQuantity<EnergyUnit, Energy> {
         return new Energy(value, EnergyUnits.KILOWATT_HOUR);
     }
 
+    public static Energy ofGigaJoules(double value) {
+        return new Energy(value, EnergyUnits.GIGAJOULE);
+    }
+
+    public static Energy ofKiloBtu(double value) {
+        return new Energy(value, EnergyUnits.KILO_BTU);
+    }
+
+    public static Energy ofMegawattHours(double value) {
+        return new Energy(value, EnergyUnits.MEGAWATT_HOUR);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -141,6 +153,18 @@ public class Energy implements CalculableQuantity<EnergyUnit, Energy> {
         return toUnit(EnergyUnits.KILOWATT_HOUR);
     }
 
+    public Energy toGigaJoules() {
+        return toUnit(EnergyUnits.GIGAJOULE);
+    }
+
+    public Energy toKiloBtu() {
+        return toUnit(EnergyUnits.KILO_BTU);
+    }
+
+    public Energy toMegawattHours() {
+        return toUnit(EnergyUnits.MEGAWATT_HOUR);
+    }
+
     // Get value in target unit
     public double getInJoules() {
         return getInUnit(EnergyUnits.JOULE);
@@ -176,6 +200,18 @@ public class Energy implements CalculableQuantity<EnergyUnit, Energy> {
 
     public double getInKilowattHours() {
         return getInUnit(EnergyUnits.KILOWATT_HOUR);
+    }
+
+    public double getInGigaJoules() {
+        return getInUnit(EnergyUnits.GIGAJOULE);
+    }
+
+    public double getInKiloBtus() {
+        return getInUnit(EnergyUnits.KILO_BTU);
+    }
+
+    public double getInMegawattHours() {
+        return getInUnit(EnergyUnits.MEGAWATT_HOUR);
     }
 
     @Override

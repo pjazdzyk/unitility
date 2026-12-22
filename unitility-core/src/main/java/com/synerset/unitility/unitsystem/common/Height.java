@@ -79,6 +79,14 @@ public class Height implements CalculableQuantity<DistanceUnit, Height> {
         return new Height(value, DistanceUnits.DATAMILE);
     }
 
+    public static Height ofMicrometers(double value) {
+        return new Height(value, DistanceUnits.MICROMETER);
+    }
+
+    public static Height ofMils(double value) {
+        return new Height(value, DistanceUnits.MIL);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -166,6 +174,14 @@ public class Height implements CalculableQuantity<DistanceUnit, Height> {
         return toUnit(DistanceUnits.DATAMILE);
     }
 
+    public Height toMicrometer() {
+        return toUnit(DistanceUnits.MICROMETER);
+    }
+
+    public Height toMil() {
+        return toUnit(DistanceUnits.MIL);
+    }
+
     public double getInMeters() {
         return getInUnit(DistanceUnits.METER);
     }
@@ -212,6 +228,14 @@ public class Height implements CalculableQuantity<DistanceUnit, Height> {
 
     public double getInDataMiles() {
         return getInUnit(DistanceUnits.DATAMILE);
+    }
+
+    public double getInMicrometers() {
+        return getInUnit(DistanceUnits.MICROMETER);
+    }
+
+    public double getInMils() {
+        return getInUnit(DistanceUnits.MIL);
     }
 
     public static Height of(PhysicalQuantity<? extends DistanceUnit> distanceType){

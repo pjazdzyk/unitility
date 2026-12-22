@@ -10,6 +10,9 @@ import java.util.function.DoubleUnaryOperator;
 public enum DensityUnits implements DensityUnit {
 
     KILOGRAM_PER_CUBIC_METER("kg/m³", 1.0),
+    // Gram per cubic centimetre and kilogram per litre are the same scale: 1000 kg/m³.
+    GRAM_PER_CUBIC_CENTIMETER("g/cm³", 1.0E3),
+    KILOGRAM_PER_LITRE("kg/l", 1.0E3),
     POUND_PER_CUBIC_FOOT("lb/ft³", UnitDefinitions.POUND_PER_CUBIC_FOOT),
     POUND_PER_CUBIC_INCH("lb/in³", UnitDefinitions.POUND_PER_CUBIC_INCH),
     POUND_PER_GALLON_US("lb/gal_US", UnitDefinitions.POUND_PER_US_GALLON);

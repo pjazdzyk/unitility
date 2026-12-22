@@ -46,6 +46,14 @@ public class Density implements CalculableQuantity<DensityUnit, Density> {
         return new Density(value, DensityUnits.POUND_PER_GALLON_US);
     }
 
+    public static Density ofGramsPerCubicCentimetre(double value) {
+        return new Density(value, DensityUnits.GRAM_PER_CUBIC_CENTIMETER);
+    }
+
+    public static Density ofKilogramsPerLitre(double value) {
+        return new Density(value, DensityUnits.KILOGRAM_PER_LITRE);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -102,6 +110,14 @@ public class Density implements CalculableQuantity<DensityUnit, Density> {
         return toUnit(DensityUnits.POUND_PER_GALLON_US);
     }
 
+    public Density toGramsPerCubicCentimetre() {
+        return toUnit(DensityUnits.GRAM_PER_CUBIC_CENTIMETER);
+    }
+
+    public Density toKilogramsPerLitre() {
+        return toUnit(DensityUnits.KILOGRAM_PER_LITRE);
+    }
+
     // Get value in target unit
     public double getInKilogramsPerCubicMeters() {
         return getInUnit(DensityUnits.KILOGRAM_PER_CUBIC_METER);
@@ -117,6 +133,14 @@ public class Density implements CalculableQuantity<DensityUnit, Density> {
 
     public double getInPoundsPerGallonUS() {
         return getInUnit(DensityUnits.POUND_PER_GALLON_US);
+    }
+
+    public double getInGramsPerCubicCentimetre() {
+        return getInUnit(DensityUnits.GRAM_PER_CUBIC_CENTIMETER);
+    }
+
+    public double getInKilogramsPerLitre() {
+        return getInUnit(DensityUnits.KILOGRAM_PER_LITRE);
     }
 
     @Override

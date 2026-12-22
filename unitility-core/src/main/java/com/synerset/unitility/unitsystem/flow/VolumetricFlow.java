@@ -82,6 +82,14 @@ public class VolumetricFlow implements CalculableQuantity<VolumetricFlowUnit, Vo
         return new VolumetricFlow(value, VolumetricFlowUnits.GALLONS_PER_HOUR_UK);
     }
 
+    public static VolumetricFlow ofCubicFeetPerSecond(double value) {
+        return new VolumetricFlow(value, VolumetricFlowUnits.CUBIC_FEET_PER_SECOND);
+    }
+
+    public static VolumetricFlow ofCubicFeetPerHour(double value) {
+        return new VolumetricFlow(value, VolumetricFlowUnits.CUBIC_FEET_PER_HOUR);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -174,6 +182,14 @@ public class VolumetricFlow implements CalculableQuantity<VolumetricFlowUnit, Vo
         return toUnit(VolumetricFlowUnits.GALLONS_PER_HOUR_UK);
     }
 
+    public VolumetricFlow toCubicFeetPerSecond() {
+        return toUnit(VolumetricFlowUnits.CUBIC_FEET_PER_SECOND);
+    }
+
+    public VolumetricFlow toCubicFeetPerHour() {
+        return toUnit(VolumetricFlowUnits.CUBIC_FEET_PER_HOUR);
+    }
+
     // Get value in target unit
     public double getInCubicMetersPerSecond() {
         return getInUnit(VolumetricFlowUnits.CUBIC_METERS_PER_SECOND);
@@ -225,6 +241,14 @@ public class VolumetricFlow implements CalculableQuantity<VolumetricFlowUnit, Vo
 
     public double getInGallonsPerHourUK() {
         return getInUnit(VolumetricFlowUnits.GALLONS_PER_HOUR_UK);
+    }
+
+    public double getInCubicFeetPerSecond() {
+        return getInUnit(VolumetricFlowUnits.CUBIC_FEET_PER_SECOND);
+    }
+
+    public double getInCubicFeetPerHour() {
+        return getInUnit(VolumetricFlowUnits.CUBIC_FEET_PER_HOUR);
     }
 
     @Override

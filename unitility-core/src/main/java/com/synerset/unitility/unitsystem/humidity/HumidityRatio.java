@@ -42,6 +42,10 @@ public class HumidityRatio implements CalculableQuantity<HumidityRatioUnit, Humi
         return new HumidityRatio(value, HumidityRatioUnits.POUND_PER_POUND);
     }
 
+    public static HumidityRatio ofGrainPerPound(double value) {
+        return new HumidityRatio(value, HumidityRatioUnits.GRAIN_PER_POUND);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -94,6 +98,10 @@ public class HumidityRatio implements CalculableQuantity<HumidityRatioUnit, Humi
         return toUnit(HumidityRatioUnits.POUND_PER_POUND);
     }
 
+    public HumidityRatio toGrainPerPound() {
+        return toUnit(HumidityRatioUnits.GRAIN_PER_POUND);
+    }
+
     // Get value in target unit
     public double getInKilogramPerKilogram() {
         return getInUnit(HumidityRatioUnits.KILOGRAM_PER_KILOGRAM);
@@ -105,6 +113,10 @@ public class HumidityRatio implements CalculableQuantity<HumidityRatioUnit, Humi
 
     public double getInPoundPerPound() {
         return getInUnit(HumidityRatioUnits.POUND_PER_POUND);
+    }
+
+    public double getInGrainPerPound() {
+        return getInUnit(HumidityRatioUnits.GRAIN_PER_POUND);
     }
 
     @Override

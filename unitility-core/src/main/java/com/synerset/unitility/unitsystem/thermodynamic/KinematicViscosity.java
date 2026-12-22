@@ -37,6 +37,14 @@ public class KinematicViscosity implements CalculableQuantity<KinematicViscosity
         return new KinematicViscosity(value, KinematicViscosityUnits.SQUARE_FOOT_PER_SECOND);
     }
 
+    public static KinematicViscosity ofSquareMillimetresPerSecond(double value) {
+        return new KinematicViscosity(value, KinematicViscosityUnits.SQUARE_MILLIMETRE_PER_SECOND);
+    }
+
+    public static KinematicViscosity ofCentistokes(double value) {
+        return new KinematicViscosity(value, KinematicViscosityUnits.CENTISTOKES);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -85,6 +93,14 @@ public class KinematicViscosity implements CalculableQuantity<KinematicViscosity
         return toUnit(KinematicViscosityUnits.SQUARE_FOOT_PER_SECOND);
     }
 
+    public KinematicViscosity toSquareMillimetresPerSecond() {
+        return toUnit(KinematicViscosityUnits.SQUARE_MILLIMETRE_PER_SECOND);
+    }
+
+    public KinematicViscosity toCentistokes() {
+        return toUnit(KinematicViscosityUnits.CENTISTOKES);
+    }
+
     // Get value in target unit
     public double getInSquareMetersPerSecond() {
         return getInUnit(KinematicViscosityUnits.SQUARE_METER_PER_SECOND);
@@ -92,6 +108,14 @@ public class KinematicViscosity implements CalculableQuantity<KinematicViscosity
 
     public double getInSquareFeetPerSecond() {
         return getInUnit(KinematicViscosityUnits.SQUARE_FOOT_PER_SECOND);
+    }
+
+    public double getInSquareMillimetresPerSecond() {
+        return getInUnit(KinematicViscosityUnits.SQUARE_MILLIMETRE_PER_SECOND);
+    }
+
+    public double getInCentistokes() {
+        return getInUnit(KinematicViscosityUnits.CENTISTOKES);
     }
 
     @Override

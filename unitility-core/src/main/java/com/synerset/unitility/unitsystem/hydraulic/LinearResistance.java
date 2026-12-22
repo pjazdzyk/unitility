@@ -50,6 +50,18 @@ public class LinearResistance implements CalculableQuantity<LinearResistanceUnit
         return new LinearResistance(value, LinearResistanceUnits.INCH_OF_MERCURY_PER_100_FEET);
     }
 
+    public static LinearResistance ofFootOfWaterPer100Feet(double value) {
+        return new LinearResistance(value, LinearResistanceUnits.FOOT_OF_WATER_PER_100_FEET);
+    }
+
+    public static LinearResistance ofMillibarPerMeter(double value) {
+        return new LinearResistance(value, LinearResistanceUnits.MILLIBAR_PER_METER);
+    }
+
+    public static LinearResistance ofMillimetreOfWaterPerMeter(double value) {
+        return new LinearResistance(value, LinearResistanceUnits.MILLIMETRE_OF_WATER_PER_METER);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -110,6 +122,18 @@ public class LinearResistance implements CalculableQuantity<LinearResistanceUnit
         return toUnit(LinearResistanceUnits.INCH_OF_MERCURY_PER_100_FEET);
     }
 
+    public LinearResistance toFootOfWaterPer100Feet() {
+        return toUnit(LinearResistanceUnits.FOOT_OF_WATER_PER_100_FEET);
+    }
+
+    public LinearResistance toMillibarPerMeter() {
+        return toUnit(LinearResistanceUnits.MILLIBAR_PER_METER);
+    }
+
+    public LinearResistance toMillimetreOfWaterPerMeter() {
+        return toUnit(LinearResistanceUnits.MILLIMETRE_OF_WATER_PER_METER);
+    }
+
     // Get value in target unit
     public double getInPascalPerMeter() {
         return getInUnit(LinearResistanceUnits.PASCAL_PER_METER);
@@ -129,6 +153,18 @@ public class LinearResistance implements CalculableQuantity<LinearResistanceUnit
 
     public double getInInchOfMercuryPer100Feet() {
         return getInUnit(LinearResistanceUnits.INCH_OF_MERCURY_PER_100_FEET);
+    }
+
+    public double getInFootOfWaterPer100Feet() {
+        return getInUnit(LinearResistanceUnits.FOOT_OF_WATER_PER_100_FEET);
+    }
+
+    public double getInMillibarPerMeter() {
+        return getInUnit(LinearResistanceUnits.MILLIBAR_PER_METER);
+    }
+
+    public double getInMillimetreOfWaterPerMeter() {
+        return getInUnit(LinearResistanceUnits.MILLIMETRE_OF_WATER_PER_METER);
     }
 
     @Override

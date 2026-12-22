@@ -13,7 +13,13 @@ public enum PowerUnits implements PowerUnit {
     KILOWATT("kW", 1.0E3),
     MEGAWATT("MW", 1.0E6),
     BTU_PER_HOUR("BTU/h", UnitDefinitions.BTU_PER_HOUR),
-    HORSE_POWER("HP", UnitDefinitions.HORSEPOWER);
+    HORSE_POWER("HP", UnitDefinitions.HORSEPOWER),
+    // kBTU/h, read also from MBH, the thousand BTU per hour spelling of US heating data.
+    KILO_BTU_PER_HOUR("kBTU/h", UnitDefinitions.KILO_BTU_PER_HOUR),
+    // Ton of refrigeration: 12 000 Btu_IT/h = 3516.852 8... W. Read also from tonR and RT.
+    TON_OF_REFRIGERATION("TR", UnitDefinitions.TON_OF_REFRIGERATION),
+    // kcal/h: 1000 × calorie_IT per hour = 1.163 W exactly.
+    KILOCALORIE_PER_HOUR("kcal/h", UnitDefinitions.KILOCALORIE_PER_HOUR);
 
     private final String symbol;
     private final DoubleUnaryOperator toBaseConverter;
@@ -61,7 +67,11 @@ public enum PowerUnits implements PowerUnit {
         String requestedSymbol = unifySymbol(rawSymbol);
         for (PowerUnit unit : values()) {
             String currentSymbol = unifySymbol(unit.getSymbol());
-            if (currentSymbol.equalsIgnoreCase(requestedSymbol)) {
+            // MBH is the thousand BTU per hour spelling, and tonR and RT the other names of the refrigeration ton.
+            boolean isExtraSpelling = (unit == KILO_BTU_PER_HOUR && requestedSymbol.equalsIgnoreCase("mbh"))
+                    || (unit == TON_OF_REFRIGERATION && (requestedSymbol.equalsIgnoreCase("tonr")
+                                                         || requestedSymbol.equalsIgnoreCase("rt")));
+            if (currentSymbol.equalsIgnoreCase(requestedSymbol) || isExtraSpelling) {
                 return unit;
             }
         }

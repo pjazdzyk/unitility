@@ -3,6 +3,7 @@ package com.synerset.unitility.unitsystem.humidity;
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
+import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
 import java.util.function.DoubleUnaryOperator;
 
@@ -10,7 +11,9 @@ public enum HumidityRatioUnits implements HumidityRatioUnit {
 
     KILOGRAM_PER_KILOGRAM("kg/kg", 1.0),
     GRAM_PER_KILOGRAM("g/kg", 1.0E-3),
-    POUND_PER_POUND("lb/lb", 1.0);
+    POUND_PER_POUND("lb/lb", 1.0),
+    // Grain per pound: the grain cancels the pound, 1/7000 exactly. [S1] grain; [S2] 7000 grains = 1 pound.
+    GRAIN_PER_POUND("gr/lb", UnitDefinitions.GRAIN_PER_POUND);
 
     private final String symbol;
     private final DoubleUnaryOperator toBaseConverter;

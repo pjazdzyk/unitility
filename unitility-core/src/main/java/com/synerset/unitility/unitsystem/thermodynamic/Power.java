@@ -48,6 +48,18 @@ public class Power implements CalculableQuantity<PowerUnit, Power> {
         return new Power(value, PowerUnits.HORSE_POWER);
     }
 
+    public static Power ofKiloBtuPerHour(double value) {
+        return new Power(value, PowerUnits.KILO_BTU_PER_HOUR);
+    }
+
+    public static Power ofTonOfRefrigeration(double value) {
+        return new Power(value, PowerUnits.TON_OF_REFRIGERATION);
+    }
+
+    public static Power ofKiloCaloriesPerHour(double value) {
+        return new Power(value, PowerUnits.KILOCALORIE_PER_HOUR);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -108,6 +120,18 @@ public class Power implements CalculableQuantity<PowerUnit, Power> {
         return toUnit(PowerUnits.HORSE_POWER);
     }
 
+    public Power toKiloBtuPerHour() {
+        return toUnit(PowerUnits.KILO_BTU_PER_HOUR);
+    }
+
+    public Power toTonOfRefrigeration() {
+        return toUnit(PowerUnits.TON_OF_REFRIGERATION);
+    }
+
+    public Power toKiloCaloriesPerHour() {
+        return toUnit(PowerUnits.KILOCALORIE_PER_HOUR);
+    }
+
     // Get value in target unit
     public double getInWatts() {
         return getInUnit(PowerUnits.WATT);
@@ -127,6 +151,18 @@ public class Power implements CalculableQuantity<PowerUnit, Power> {
 
     public double getInHorsePower() {
         return getInUnit(PowerUnits.HORSE_POWER);
+    }
+
+    public double getInKiloBtuPerHour() {
+        return getInUnit(PowerUnits.KILO_BTU_PER_HOUR);
+    }
+
+    public double getInTonOfRefrigeration() {
+        return getInUnit(PowerUnits.TON_OF_REFRIGERATION);
+    }
+
+    public double getInKiloCaloriesPerHour() {
+        return getInUnit(PowerUnits.KILOCALORIE_PER_HOUR);
     }
 
     @Override

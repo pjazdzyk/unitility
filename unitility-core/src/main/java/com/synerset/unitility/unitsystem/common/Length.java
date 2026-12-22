@@ -83,6 +83,14 @@ public class Length implements CalculableQuantity<DistanceUnit, Length> {
         return Length.of(distanceType.getValue(), distanceType.getUnit());
     }
 
+    public static Length ofMicrometers(double value) {
+        return new Length(value, DistanceUnits.MICROMETER);
+    }
+
+    public static Length ofMils(double value) {
+        return new Length(value, DistanceUnits.MIL);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -171,6 +179,14 @@ public class Length implements CalculableQuantity<DistanceUnit, Length> {
         return toUnit(DistanceUnits.DATAMILE);
     }
 
+    public Length toMicrometer() {
+        return toUnit(DistanceUnits.MICROMETER);
+    }
+
+    public Length toMil() {
+        return toUnit(DistanceUnits.MIL);
+    }
+
     // Get value in target unit
     public double getInMeters() {
         return getInUnit(DistanceUnits.METER);
@@ -218,6 +234,14 @@ public class Length implements CalculableQuantity<DistanceUnit, Length> {
 
     public double getInDataMiles() {
         return getInUnit(DistanceUnits.DATAMILE);
+    }
+
+    public double getInMicrometers() {
+        return getInUnit(DistanceUnits.MICROMETER);
+    }
+
+    public double getInMils() {
+        return getInUnit(DistanceUnits.MIL);
     }
 
     @Override

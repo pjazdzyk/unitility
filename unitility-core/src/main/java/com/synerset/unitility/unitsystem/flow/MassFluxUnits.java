@@ -10,6 +10,7 @@ import java.util.function.DoubleUnaryOperator;
 public enum MassFluxUnits implements MassFluxUnit {
 
     KILOGRAM_PER_SQUARE_METER_SECOND("kg/(m²·s)", 1.0),
+    KILOGRAM_PER_SQUARE_METER_HOUR("kg/(m²·h)", UnitDefinitions.PER_HOUR),
     GRAM_PER_SQUARE_METER_SECOND("g/(m²·s)", 1.0E-3),
     POUND_PER_SQUARE_FOOT_SECOND("lb/(ft²·s)", UnitDefinitions.POUND_PER_SQUARE_FOOT_SECOND),
     POUND_PER_SQUARE_FOOT_HOUR("lb/(ft²·h)", UnitDefinitions.POUND_PER_SQUARE_FOOT_HOUR);

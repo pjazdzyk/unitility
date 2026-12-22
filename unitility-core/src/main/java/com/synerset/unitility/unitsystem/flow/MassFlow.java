@@ -46,6 +46,22 @@ public class MassFlow implements CalculableQuantity<MassFlowUnit, MassFlow> {
         return new MassFlow(value, MassFlowUnits.POUND_PER_SECOND);
     }
 
+    public static MassFlow ofKilogramsPerMinute(double value) {
+        return new MassFlow(value, MassFlowUnits.KILOGRAM_PER_MINUTE);
+    }
+
+    public static MassFlow ofPoundsPerMinute(double value) {
+        return new MassFlow(value, MassFlowUnits.POUND_PER_MINUTE);
+    }
+
+    public static MassFlow ofPoundsPerHour(double value) {
+        return new MassFlow(value, MassFlowUnits.POUND_PER_HOUR);
+    }
+
+    public static MassFlow ofGramsPerSecond(double value) {
+        return new MassFlow(value, MassFlowUnits.GRAM_PER_SECOND);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -102,6 +118,22 @@ public class MassFlow implements CalculableQuantity<MassFlowUnit, MassFlow> {
         return toUnit(MassFlowUnits.POUND_PER_SECOND);
     }
 
+    public MassFlow toKilogramsPerMinute() {
+        return toUnit(MassFlowUnits.KILOGRAM_PER_MINUTE);
+    }
+
+    public MassFlow toPoundsPerMinute() {
+        return toUnit(MassFlowUnits.POUND_PER_MINUTE);
+    }
+
+    public MassFlow toPoundsPerHour() {
+        return toUnit(MassFlowUnits.POUND_PER_HOUR);
+    }
+
+    public MassFlow toGramsPerSecond() {
+        return toUnit(MassFlowUnits.GRAM_PER_SECOND);
+    }
+
     // Get value in target unit
     public double getInKilogramsPerSecond() {
         return getInUnit(MassFlowUnits.KILOGRAM_PER_SECOND);
@@ -117,6 +149,22 @@ public class MassFlow implements CalculableQuantity<MassFlowUnit, MassFlow> {
 
     public double getInPoundsPerSecond() {
         return getInUnit(MassFlowUnits.POUND_PER_SECOND);
+    }
+
+    public double getInKilogramsPerMinute() {
+        return getInUnit(MassFlowUnits.KILOGRAM_PER_MINUTE);
+    }
+
+    public double getInPoundsPerMinute() {
+        return getInUnit(MassFlowUnits.POUND_PER_MINUTE);
+    }
+
+    public double getInPoundsPerHour() {
+        return getInUnit(MassFlowUnits.POUND_PER_HOUR);
+    }
+
+    public double getInGramsPerSecond() {
+        return getInUnit(MassFlowUnits.GRAM_PER_SECOND);
     }
 
     @Override

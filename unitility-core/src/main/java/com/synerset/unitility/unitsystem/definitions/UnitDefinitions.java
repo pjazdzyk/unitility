@@ -58,6 +58,8 @@ public final class UnitDefinitions {
         // --- Mass and amount ---
         /** [S1] footnote 22, avoirdupois pound = 0.453 592 37 kg exactly; also [S2]. */
         static final BigDecimal POUND = new BigDecimal("0.45359237");
+        /** [S1] grain 6.479 891 E-05 kg exact, which is POUND / 7000; also [S2] 7000 grains = 1 pound. */
+        static final BigDecimal GRAIN = div(POUND, new BigDecimal("7000"));
         /** [S2] 16 ounces = 1 pound (avoirdupois). */
         static final BigDecimal OUNCE = div(POUND, new BigDecimal("16"));
         /** [DEF-UNVERIFIED] pound-mole = 453.59237 mol, found only on secondary sites. */
@@ -118,6 +120,24 @@ public final class UnitDefinitions {
          * (3386.378 698...) with no source; this is the sourced one, 3.8e-7 higher (see CHANGELOG).
          */
         static final BigDecimal INCH_OF_MERCURY_32F = new BigDecimal("3386.38");
+        /**
+         * Conventional density of mercury, 13595.1 kg/m³, the density the conventional inch of mercury is defined
+         * with, exact as a convention. [S1] inch of mercury (conventional) 3.386 389 E+03 Pa is what this builds to.
+         */
+        static final BigDecimal CONVENTIONAL_MERCURY_DENSITY = new BigDecimal("13595.1");
+        /** Conventional inch of mercury: 0.0254 m × 13595.1 kg/m³ × 9.806 65 m/s² = 3386.388 6... Pa. */
+        static final BigDecimal INCH_OF_MERCURY_CONVENTIONAL =
+                mul(INCH, CONVENTIONAL_MERCURY_DENSITY, STANDARD_GRAVITY);
+        /** Conventional foot of water: 12 conventional inches of water = 2989.066 92 Pa exactly. */
+        static final BigDecimal FOOT_OF_WATER_CONVENTIONAL = mul(new BigDecimal("12"), INCH_OF_WATER_CONVENTIONAL);
+        /**
+         * [S1] millimeter of water, conventional = 9.806 65 Pa exactly: 0.001 m × 1000 kg/m³ × 9.806 65 m/s².
+         */
+        static final BigDecimal MILLIMETRE_OF_WATER_CONVENTIONAL =
+                mul(new BigDecimal("0.001"), CONVENTIONAL_WATER_DENSITY, STANDARD_GRAVITY);
+        /** Kilogram-force per square centimetre: 9.806 65 N / 10⁻⁴ m² = 98 066.5 Pa exactly. */
+        static final BigDecimal KILOGRAM_FORCE_PER_SQUARE_CENTIMETRE =
+                mul(STANDARD_GRAVITY, new BigDecimal("10000"));
 
         // --- Energy ---
         /** [S1] footnote 9, International Table Btu = 1.055 055 852 62 kJ exactly. */
@@ -213,6 +233,7 @@ public final class UnitDefinitions {
     public static final double US_FLUID_OUNCE = round(Exact.US_FLUID_OUNCE);
     public static final double UK_GALLON = round(Exact.UK_GALLON);
     public static final double CUBIC_FOOT = round(Exact.CUBIC_FOOT);
+    public static final double CUBIC_INCH = round(Exact.CUBIC_INCH);
     public static final double SQUARE_FOOT = round(mul(Exact.FOOT, Exact.FOOT));
     public static final double SQUARE_INCH = round(mul(Exact.INCH, Exact.INCH));
     public static final double SQUARE_YARD = round(mul(Exact.YARD, Exact.YARD));
@@ -224,6 +245,8 @@ public final class UnitDefinitions {
     public static final double KILOGRAM_FORCE = round(Exact.STANDARD_GRAVITY);
     public static final double POUND_FORCE = round(Exact.POUND_FORCE);
     public static final double POUNDAL = round(Exact.POUNDAL);
+    /** [S1] grain 6.479 891 E-05 kg exact. */
+    public static final double GRAIN = round(Exact.GRAIN);
     public static final double DYNE = round(Exact.DYNE);
     public static final double ATMOSPHERE = round(Exact.ATMOSPHERE);
     public static final double BAR = round(Exact.BAR);
@@ -238,8 +261,15 @@ public final class UnitDefinitions {
     /** [S1] kilowatt hour 3.6 E+06 J exact. */
     public static final double KILOWATT_HOUR = round(mul(new BigDecimal("1000"), Exact.WATT_HOUR));
     public static final double ICE_POINT = round(Exact.ICE_POINT);
-    /** One degree Fahrenheit (or Rankine) interval in kelvin, 1/1.8. */
+    /** One degree Fahrenheit (or Rankine) interval in kelvin, 1/1.8. A degree Rankine is the same interval. */
     public static final double FAHRENHEIT_DEGREE = round(Exact.FAHRENHEIT_DEGREE);
+    /** [S1] millimeter of water, conventional, 9.806 65 Pa exact. */
+    public static final double MILLIMETRE_OF_WATER = round(Exact.MILLIMETRE_OF_WATER_CONVENTIONAL);
+    /** Kilogram-force per square centimetre, 98 066.5 Pa exactly. */
+    public static final double KILOGRAM_FORCE_PER_SQUARE_CENTIMETRE =
+            round(Exact.KILOGRAM_FORCE_PER_SQUARE_CENTIMETRE);
+    /** [DEF-UNVERIFIED] A thou (mil) is 0.001 inch, so 2.54 E-05 m exactly. */
+    public static final double MIL = round(mul(new BigDecimal("0.001"), Exact.INCH));
     /** The Fahrenheit reading at the ice point, 32 °F ([S1] t/°C = (t/°F − 32)/1.8). */
     public static final double FAHRENHEIT_AT_ICE_POINT = 32.0;
     /** 1 K interval in degrees Fahrenheit (or Rankine), 1.8. */
@@ -293,6 +323,8 @@ public final class UnitDefinitions {
     public static final double POUND_PER_POUND_MOLE = round(div(Exact.POUND, Exact.POUND_MOLE));
     /** ft³/lbmol, [DEF-UNVERIFIED] pound-mole. */
     public static final double CUBIC_FOOT_PER_POUND_MOLE = round(div(Exact.CUBIC_FOOT, Exact.POUND_MOLE));
+    public static final double POUND_PER_HOUR = round(div(Exact.POUND, Exact.HOUR));
+    public static final double POUND_PER_MINUTE = round(div(Exact.POUND, Exact.MINUTE));
     /** in³/lbmol, [DEF-UNVERIFIED] pound-mole. */
     public static final double CUBIC_INCH_PER_POUND_MOLE = round(div(Exact.CUBIC_INCH, Exact.POUND_MOLE));
 
@@ -301,6 +333,8 @@ public final class UnitDefinitions {
     public static final double PER_HOUR = round(div(BigDecimal.ONE, Exact.HOUR));
     public static final double TONNE_PER_HOUR = round(div(new BigDecimal("1000"), Exact.HOUR));
     public static final double CUBIC_FOOT_PER_MINUTE = round(div(Exact.CUBIC_FOOT, Exact.MINUTE));
+    public static final double CUBIC_FOOT_PER_SECOND = round(Exact.CUBIC_FOOT);
+    public static final double CUBIC_FOOT_PER_HOUR = round(div(Exact.CUBIC_FOOT, Exact.HOUR));
     public static final double LITRE_PER_MINUTE = round(div(Exact.LITRE, Exact.MINUTE));
     public static final double LITRE_PER_HOUR = round(div(Exact.LITRE, Exact.HOUR));
     public static final double US_GALLON_PER_MINUTE = round(div(Exact.US_GALLON, Exact.MINUTE));
@@ -317,6 +351,16 @@ public final class UnitDefinitions {
     public static final double STANDARD_CUBIC_FOOT_PER_MINUTE =
             round(div(mul(Exact.CUBIC_FOOT, Exact.NORMAL_TEMPERATURE), Exact.STANDARD_CUBIC_FOOT_TEMPERATURE,
                     Exact.MINUTE));
+    /** scfh in Nm³/s: the same 60 °F reference state as scfm, per hour. [DEF-UNVERIFIED] conditions. */
+    public static final double STANDARD_CUBIC_FOOT_PER_HOUR =
+            round(div(mul(Exact.CUBIC_FOOT, Exact.NORMAL_TEMPERATURE), Exact.STANDARD_CUBIC_FOOT_TEMPERATURE,
+                    Exact.HOUR));
+    /** Sm³/min in Nm³/s: the same 15 °C reference state as Sm³/h, per minute. [DEF-UNVERIFIED] conditions. */
+    public static final double STANDARD_CUBIC_METER_PER_MINUTE =
+            round(div(Exact.NORMAL_TEMPERATURE, Exact.STANDARD_TEMPERATURE, Exact.MINUTE));
+    /** Sm³/s in Nm³/s: the same 15 °C reference state as Sm³/h, per second. [DEF-UNVERIFIED] conditions. */
+    public static final double STANDARD_CUBIC_METER_PER_SECOND =
+            round(div(Exact.NORMAL_TEMPERATURE, Exact.STANDARD_TEMPERATURE));
 
     // Pressure and pressure-based
     public static final double PER_ATMOSPHERE = round(div(BigDecimal.ONE, Exact.ATMOSPHERE));
@@ -356,6 +400,18 @@ public final class UnitDefinitions {
     /** Conventional inch of water per 100 ft, in Pa/m. */
     public static final double INCH_OF_WATER_PER_100_FEET =
             round(div(Exact.INCH_OF_WATER_CONVENTIONAL, mul(new BigDecimal("100"), Exact.FOOT)));
+    /**
+     * Conventional inch of mercury, in Pa: 0.0254 m × 13595.1 kg/m³ × 9.806 65 m/s² = 3386.388 6... Pa, which
+     * [S1] publishes as 3.386 389 E+03.
+     */
+    public static final double INCH_OF_MERCURY_CONVENTIONAL = round(Exact.INCH_OF_MERCURY_CONVENTIONAL);
+    /** Conventional foot of water, in Pa: 12 × 249.088 91 Pa = 2989.066 92 Pa exactly. */
+    public static final double FOOT_OF_WATER = round(Exact.FOOT_OF_WATER_CONVENTIONAL);
+    /** Conventional foot of water per 100 ft, in Pa/m: 12 inches of water over 100 ft = 98.066 5 Pa/m exactly. */
+    public static final double FOOT_OF_WATER_PER_100_FEET =
+            round(div(Exact.FOOT_OF_WATER_CONVENTIONAL, mul(new BigDecimal("100"), Exact.FOOT)));
+    /** Millibar per metre, in Pa/m: 10⁵ Pa / 1000 / 1 m = 100 Pa/m exactly. */
+    public static final double MILLIBAR_PER_METER = round(div(Exact.BAR, new BigDecimal("1000")));
     /** Pound-force per square inch per 100 ft, in Pa/m: PSI exact from lbf and inch, over 100 ft exact. */
     public static final double PSI_PER_100_FEET = round(div(Exact.PSI, mul(new BigDecimal("100"), Exact.FOOT)));
     /** Inch of mercury at 32 °F per 100 ft, in Pa/m ([S1] 3386.38 Pa per inch, see INCH_OF_MERCURY_32F). */
@@ -376,6 +432,21 @@ public final class UnitDefinitions {
 
     // Energy-based
     public static final double BTU_PER_HOUR = round(div(Exact.BTU_IT, Exact.HOUR));
+    /** kBTU/h, in W: 1000 × Btu_IT per hour. */
+    public static final double KILO_BTU_PER_HOUR = round(div(mul(new BigDecimal("1000"), Exact.BTU_IT), Exact.HOUR));
+    /**
+     * Ton of refrigeration, in W: 12 000 Btu_IT per hour = 12 kBTU/h, 3516.852 8... W. The ton of refrigeration is
+     * the cooling power of one short ton of ice melting per day, defined as 12 000 Btu_IT/h.
+     */
+    public static final double TON_OF_REFRIGERATION =
+            round(div(mul(new BigDecimal("12000"), Exact.BTU_IT), Exact.HOUR));
+    /** kcal/h, in W: 1000 × calorie_IT per hour = 1.163 W exactly. */
+    public static final double KILOCALORIE_PER_HOUR =
+            round(div(mul(new BigDecimal("1000"), Exact.CALORIE_IT), Exact.HOUR));
+    /** kBTU, in J: 1000 × Btu_IT = 1 055 055.852 62 J exactly. */
+    public static final double KILO_BTU = round(mul(new BigDecimal("1000"), Exact.BTU_IT));
+    /** MWh, in J: 1E6 W × 3600 s = 3.6 E+09 J exactly. */
+    public static final double MEGAWATT_HOUR = round(mul(new BigDecimal("1E6"), Exact.WATT_HOUR));
     public static final double BTU_PER_FAHRENHEIT_DEGREE = round(div(Exact.BTU_IT, Exact.FAHRENHEIT_DEGREE));
     public static final double BTU_PER_HOUR_FAHRENHEIT_DEGREE =
             round(div(Exact.BTU_IT, Exact.HOUR, Exact.FAHRENHEIT_DEGREE));
@@ -408,6 +479,12 @@ public final class UnitDefinitions {
     public static final double BTU_PER_POUND_MOLE = round(div(Exact.BTU_IT, Exact.POUND_MOLE));
     /** [S1] calorie_IT per gram 4.1868 E+03 J/kg exact. */
     public static final double CALORIE_PER_GRAM = round(div(Exact.CALORIE_IT, new BigDecimal("0.001")));
+    /** Pound per foot second, in Pa·s (lb/(ft·s)): pound over foot. */
+    public static final double POUND_PER_FOOT_SECOND = round(div(Exact.POUND, Exact.FOOT));
+    /** Pound per foot hour, in Pa·s (lb/(ft·h)): pound over foot, per hour. */
+    public static final double POUND_PER_FOOT_HOUR = round(div(Exact.POUND, Exact.FOOT, Exact.HOUR));
+    /** Grain per pound, in kg/kg: the grain cancels the pound, 1/7000 exactly. [S1] grain; [S2] 7000 grains = 1 lb. */
+    public static final double GRAIN_PER_POUND = round(div(Exact.GRAIN, Exact.POUND));
 
     // ================= Property-based, non-linear and deprecated =================
 

@@ -13,6 +13,8 @@ public enum VolumetricFlowUnits implements VolumetricFlowUnit {
     CUBIC_METERS_PER_MINUTE("m³/min", UnitDefinitions.PER_MINUTE),
     CUBIC_METERS_PER_HOUR("m³/h", UnitDefinitions.PER_HOUR),
     CUBIC_FEET_PER_MINUTE("ft³/min", UnitDefinitions.CUBIC_FOOT_PER_MINUTE),
+    CUBIC_FEET_PER_SECOND("ft³/s", UnitDefinitions.CUBIC_FOOT_PER_SECOND),
+    CUBIC_FEET_PER_HOUR("ft³/h", UnitDefinitions.CUBIC_FOOT_PER_HOUR),
     LITRE_PER_SECOND("l/s", UnitDefinitions.LITRE),
     LITRE_PER_MINUTE("l/min", UnitDefinitions.LITRE_PER_MINUTE),
     LITRE_PER_HOUR("l/h", UnitDefinitions.LITRE_PER_HOUR),
@@ -82,7 +84,6 @@ public enum VolumetricFlowUnits implements VolumetricFlowUnit {
                 .trimLowerAndClean()
                 .unifyMultiAndDiv()
                 .unifyAerialAndVol()
-                .replace("cfm", "ft3pmin")
                 .toString();
     }
 
@@ -97,6 +98,18 @@ public enum VolumetricFlowUnits implements VolumetricFlowUnit {
             // gpm is the US gallon per minute, the unit the flow coefficient Cv is defined in. It is never the UK gallon.
             return currentSymbol.equalsIgnoreCase(requestedSymbol) || requestedSymbol.equalsIgnoreCase("gpm")
                    || requestedSymbol.equalsIgnoreCase("usgpm");
+        }
+        if (currentUnit == VolumetricFlowUnits.CUBIC_FEET_PER_MINUTE) {
+            // cfm is the cubic foot per minute, the fan and duct practice spelling.
+            return currentSymbol.equalsIgnoreCase(requestedSymbol) || requestedSymbol.equalsIgnoreCase("cfm");
+        }
+        if (currentUnit == VolumetricFlowUnits.CUBIC_FEET_PER_SECOND) {
+            // cfs is the cubic foot per second, the hydrology practice spelling.
+            return currentSymbol.equalsIgnoreCase(requestedSymbol) || requestedSymbol.equalsIgnoreCase("cfs");
+        }
+        if (currentUnit == VolumetricFlowUnits.CUBIC_FEET_PER_HOUR) {
+            // cfh is the cubic foot per hour.
+            return currentSymbol.equalsIgnoreCase(requestedSymbol) || requestedSymbol.equalsIgnoreCase("cfh");
         }
         return currentSymbol.equalsIgnoreCase(requestedSymbol);
     }

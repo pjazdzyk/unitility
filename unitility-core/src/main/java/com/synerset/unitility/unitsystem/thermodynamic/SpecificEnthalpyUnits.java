@@ -11,6 +11,7 @@ public enum SpecificEnthalpyUnits implements SpecificEnthalpyUnit {
 
     JOULE_PER_KILOGRAM("J/kg", 1.0),
     KILOJOULE_PER_KILOGRAM("kJ/kg", 1.0E3),
+    MEGAJOULE_PER_KILOGRAM("MJ/kg", 1.0E6),
     BTU_PER_POUND("BTU/lb", UnitDefinitions.BTU_PER_POUND);
 
     private final String symbol;

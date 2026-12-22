@@ -44,6 +44,10 @@ public class MassFlux implements CalculableQuantity<MassFluxUnit, MassFlux> {
         return new MassFlux(value, MassFluxUnits.POUND_PER_SQUARE_FOOT_HOUR);
     }
 
+    public static MassFlux ofKilogramsPerSquareMeterHour(double value) {
+        return new MassFlux(value, MassFluxUnits.KILOGRAM_PER_SQUARE_METER_HOUR);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -100,6 +104,10 @@ public class MassFlux implements CalculableQuantity<MassFluxUnit, MassFlux> {
         return toUnit(MassFluxUnits.POUND_PER_SQUARE_FOOT_HOUR);
     }
 
+    public MassFlux toKilogramsPerSquareMeterHour() {
+        return toUnit(MassFluxUnits.KILOGRAM_PER_SQUARE_METER_HOUR);
+    }
+
     // Get value in target unit
     public double getInKilogramsPerSquareMeterSecond() {
         return getInUnit(MassFluxUnits.KILOGRAM_PER_SQUARE_METER_SECOND);
@@ -115,6 +123,10 @@ public class MassFlux implements CalculableQuantity<MassFluxUnit, MassFlux> {
 
     public double getInPoundsPerSquareFootHour() {
         return getInUnit(MassFluxUnits.POUND_PER_SQUARE_FOOT_HOUR);
+    }
+
+    public double getInKilogramsPerSquareMeterHour() {
+        return getInUnit(MassFluxUnits.KILOGRAM_PER_SQUARE_METER_HOUR);
     }
 
     @Override

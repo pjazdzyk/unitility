@@ -83,6 +83,14 @@ public class Diameter implements CalculableQuantity<DistanceUnit, Diameter> {
         return Diameter.of(distanceType.getValue(), distanceType.getUnit());
     }
 
+    public static Diameter ofMicrometers(double value) {
+        return new Diameter(value, DistanceUnits.MICROMETER);
+    }
+
+    public static Diameter ofMils(double value) {
+        return new Diameter(value, DistanceUnits.MIL);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -171,6 +179,14 @@ public class Diameter implements CalculableQuantity<DistanceUnit, Diameter> {
         return toUnit(DistanceUnits.DATAMILE);
     }
 
+    public Diameter toMicrometer() {
+        return toUnit(DistanceUnits.MICROMETER);
+    }
+
+    public Diameter toMil() {
+        return toUnit(DistanceUnits.MIL);
+    }
+
     // Get value in target unit
     public double getInMeters() {
         return getInUnit(DistanceUnits.METER);
@@ -218,6 +234,14 @@ public class Diameter implements CalculableQuantity<DistanceUnit, Diameter> {
 
     public double getInDataMiles() {
         return getInUnit(DistanceUnits.DATAMILE);
+    }
+
+    public double getInMicrometers() {
+        return getInUnit(DistanceUnits.MICROMETER);
+    }
+
+    public double getInMils() {
+        return getInUnit(DistanceUnits.MIL);
     }
 
     @Override

@@ -71,6 +71,18 @@ public class NormalVolumetricFlow implements CalculableQuantity<NormalVolumetric
         return new NormalVolumetricFlow(value, NormalVolumetricFlowUnits.STANDARD_CUBIC_FEET_PER_MINUTE);
     }
 
+    public static NormalVolumetricFlow ofStandardCubicMetersPerMinute(double value) {
+        return new NormalVolumetricFlow(value, NormalVolumetricFlowUnits.STANDARD_CUBIC_METERS_PER_MINUTE);
+    }
+
+    public static NormalVolumetricFlow ofStandardCubicMetersPerSecond(double value) {
+        return new NormalVolumetricFlow(value, NormalVolumetricFlowUnits.STANDARD_CUBIC_METERS_PER_SECOND);
+    }
+
+    public static NormalVolumetricFlow ofStandardCubicFeetPerHour(double value) {
+        return new NormalVolumetricFlow(value, NormalVolumetricFlowUnits.STANDARD_CUBIC_FEET_PER_HOUR);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -141,6 +153,18 @@ public class NormalVolumetricFlow implements CalculableQuantity<NormalVolumetric
 
     public double getInStandardCubicFeetPerMinute() {
         return getInUnit(NormalVolumetricFlowUnits.STANDARD_CUBIC_FEET_PER_MINUTE);
+    }
+
+    public double getInStandardCubicMetersPerMinute() {
+        return getInUnit(NormalVolumetricFlowUnits.STANDARD_CUBIC_METERS_PER_MINUTE);
+    }
+
+    public double getInStandardCubicMetersPerSecond() {
+        return getInUnit(NormalVolumetricFlowUnits.STANDARD_CUBIC_METERS_PER_SECOND);
+    }
+
+    public double getInStandardCubicFeetPerHour() {
+        return getInUnit(NormalVolumetricFlowUnits.STANDARD_CUBIC_FEET_PER_HOUR);
     }
 
     @Override

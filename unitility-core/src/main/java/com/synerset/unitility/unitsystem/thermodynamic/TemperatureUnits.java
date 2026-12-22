@@ -12,7 +12,9 @@ public enum TemperatureUnits implements TemperatureUnit {
     KELVIN("K", 1.0),
     // Affine units, per NIST SP 811 App. B.8: T/K = t/°C + 273.15, and t/°C = (t/°F - 32)/1.8.
     CELSIUS("°C", 1.0, 0.0),
-    FAHRENHEIT("°F", UnitDefinitions.FAHRENHEIT_DEGREE, UnitDefinitions.FAHRENHEIT_AT_ICE_POINT);
+    FAHRENHEIT("°F", UnitDefinitions.FAHRENHEIT_DEGREE, UnitDefinitions.FAHRENHEIT_AT_ICE_POINT),
+    // Absolute Rankine: K = °R × 5/9, with no ice-point offset. 0 °R is absolute zero.
+    RANKINE("°R", UnitDefinitions.FAHRENHEIT_DEGREE);
 
     private final String symbol;
     private final DoubleUnaryOperator toBaseConverter;

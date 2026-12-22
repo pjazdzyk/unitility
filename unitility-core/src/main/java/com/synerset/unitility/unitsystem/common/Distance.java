@@ -78,6 +78,14 @@ public class Distance implements CalculableQuantity<DistanceUnit, Distance> {
         return new Distance(value, DistanceUnits.DATAMILE);
     }
 
+    public static Distance ofMicrometers(double value) {
+        return new Distance(value, DistanceUnits.MICROMETER);
+    }
+
+    public static Distance ofMils(double value) {
+        return new Distance(value, DistanceUnits.MIL);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -166,6 +174,14 @@ public class Distance implements CalculableQuantity<DistanceUnit, Distance> {
         return toUnit(DistanceUnits.DATAMILE);
     }
 
+    public Distance toMicrometer() {
+        return toUnit(DistanceUnits.MICROMETER);
+    }
+
+    public Distance toMil() {
+        return toUnit(DistanceUnits.MIL);
+    }
+
     // Get value in target unit
     public double getInMeters() {
         return getInUnit(DistanceUnits.METER);
@@ -213,6 +229,14 @@ public class Distance implements CalculableQuantity<DistanceUnit, Distance> {
 
     public double getInDataMiles() {
         return getInUnit(DistanceUnits.DATAMILE);
+    }
+
+    public double getInMicrometers() {
+        return getInUnit(DistanceUnits.MICROMETER);
+    }
+
+    public double getInMils() {
+        return getInUnit(DistanceUnits.MIL);
     }
 
     @Override

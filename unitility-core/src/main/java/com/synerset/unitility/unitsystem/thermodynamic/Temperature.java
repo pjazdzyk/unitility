@@ -42,6 +42,10 @@ public class Temperature implements CalculableQuantity<TemperatureUnit, Temperat
         return new Temperature(value, TemperatureUnits.FAHRENHEIT);
     }
 
+    public static Temperature ofRankine(double value) {
+        return new Temperature(value, TemperatureUnits.RANKINE);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -94,6 +98,10 @@ public class Temperature implements CalculableQuantity<TemperatureUnit, Temperat
         return toUnit(TemperatureUnits.FAHRENHEIT);
     }
 
+    public Temperature toRankine() {
+        return toUnit(TemperatureUnits.RANKINE);
+    }
+
     // Get value in target unit
     public double getInKelvins() {
         return getInUnit(TemperatureUnits.KELVIN);
@@ -105,6 +113,10 @@ public class Temperature implements CalculableQuantity<TemperatureUnit, Temperat
 
     public double getInFahrenheits() {
         return getInUnit(TemperatureUnits.FAHRENHEIT);
+    }
+
+    public double getInRankines() {
+        return getInUnit(TemperatureUnits.RANKINE);
     }
 
     @Override

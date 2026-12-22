@@ -73,6 +73,10 @@ public class Volume implements CalculableQuantity<VolumeUnit, Volume> {
         return new Volume(value, VolumeUnits.CUBIC_FOOT);
     }
 
+    public static Volume ofCubicInches(double value) {
+        return new Volume(value, VolumeUnits.CUBIC_INCH);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -157,6 +161,10 @@ public class Volume implements CalculableQuantity<VolumeUnit, Volume> {
         return toUnit(VolumeUnits.CUBIC_FOOT);
     }
 
+    public Volume toCubicInch() {
+        return toUnit(VolumeUnits.CUBIC_INCH);
+    }
+
     // Get value in target unit
     public double getInCubicMeters() {
         return getInUnit(VolumeUnits.CUBIC_METER);
@@ -200,6 +208,10 @@ public class Volume implements CalculableQuantity<VolumeUnit, Volume> {
 
     public double getInCubicFeet() { // New method
         return getInUnit(VolumeUnits.CUBIC_FOOT);
+    }
+
+    public double getInCubicInches() {
+        return getInUnit(VolumeUnits.CUBIC_INCH);
     }
 
     @Override

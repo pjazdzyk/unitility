@@ -41,6 +41,26 @@ public class DynamicViscosity implements CalculableQuantity<DynamicViscosityUnit
         return new DynamicViscosity(value, DynamicViscosityUnits.POISE);
     }
 
+    public static DynamicViscosity ofMilliPascalSecond(double value) {
+        return new DynamicViscosity(value, DynamicViscosityUnits.MILLIPASCAL_SECOND);
+    }
+
+    public static DynamicViscosity ofCentiPoise(double value) {
+        return new DynamicViscosity(value, DynamicViscosityUnits.CENTIPOISE);
+    }
+
+    public static DynamicViscosity ofMicroPascalSecond(double value) {
+        return new DynamicViscosity(value, DynamicViscosityUnits.MICROPASCAL_SECOND);
+    }
+
+    public static DynamicViscosity ofPoundsPerFootSecond(double value) {
+        return new DynamicViscosity(value, DynamicViscosityUnits.POUND_PER_FOOT_SECOND);
+    }
+
+    public static DynamicViscosity ofPoundsPerFootHour(double value) {
+        return new DynamicViscosity(value, DynamicViscosityUnits.POUND_PER_FOOT_HOUR);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -93,6 +113,26 @@ public class DynamicViscosity implements CalculableQuantity<DynamicViscosityUnit
         return toUnit(DynamicViscosityUnits.POISE);
     }
 
+    public DynamicViscosity toMilliPascalSecond() {
+        return toUnit(DynamicViscosityUnits.MILLIPASCAL_SECOND);
+    }
+
+    public DynamicViscosity toCentiPoise() {
+        return toUnit(DynamicViscosityUnits.CENTIPOISE);
+    }
+
+    public DynamicViscosity toMicroPascalSecond() {
+        return toUnit(DynamicViscosityUnits.MICROPASCAL_SECOND);
+    }
+
+    public DynamicViscosity toPoundsPerFootSecond() {
+        return toUnit(DynamicViscosityUnits.POUND_PER_FOOT_SECOND);
+    }
+
+    public DynamicViscosity toPoundsPerFootHour() {
+        return toUnit(DynamicViscosityUnits.POUND_PER_FOOT_HOUR);
+    }
+
     // Get value in target unit
     public double getInKiloGramPerMeterSecond() {
         return getInUnit(DynamicViscosityUnits.KILOGRAM_PER_METER_SECOND);
@@ -104,6 +144,26 @@ public class DynamicViscosity implements CalculableQuantity<DynamicViscosityUnit
 
     public double getInPoise() {
         return getInUnit(DynamicViscosityUnits.POISE);
+    }
+
+    public double getInMilliPascalSecond() {
+        return getInUnit(DynamicViscosityUnits.MILLIPASCAL_SECOND);
+    }
+
+    public double getInCentiPoise() {
+        return getInUnit(DynamicViscosityUnits.CENTIPOISE);
+    }
+
+    public double getInMicroPascalSecond() {
+        return getInUnit(DynamicViscosityUnits.MICROPASCAL_SECOND);
+    }
+
+    public double getInPoundsPerFootSecond() {
+        return getInUnit(DynamicViscosityUnits.POUND_PER_FOOT_SECOND);
+    }
+
+    public double getInPoundsPerFootHour() {
+        return getInUnit(DynamicViscosityUnits.POUND_PER_FOOT_HOUR);
     }
 
     @Override

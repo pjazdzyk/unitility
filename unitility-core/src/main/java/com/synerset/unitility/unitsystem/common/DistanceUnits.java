@@ -20,6 +20,9 @@ public enum DistanceUnits implements DistanceUnit {
     YARD("yd", UnitDefinitions.YARD),
     DECAMETER("dam", 1.0E1),
     HECTOMETER("hm", 1.0E2),
+    MICROMETER("µm", 1.0E-6),
+    // A mil (thou) is 0.001 inch, so 2.54 E-05 m exactly.
+    MIL("mil", UnitDefinitions.MIL),
     DATAMILE("datmi", UnitDefinitions.DATAMILE);
 
     private final String symbol;
@@ -68,7 +71,10 @@ public enum DistanceUnits implements DistanceUnit {
         String requestedSymbol = unifySymbol(rawSymbol);
         for (DistanceUnit unit : values()) {
             String currentSymbol = unifySymbol(unit.getSymbol());
-            if (currentSymbol.equalsIgnoreCase(requestedSymbol)) {
+            // um is the ASCII spelling of the micrometre, and thou the other name of the mil.
+            boolean isExtraSpelling = (unit == MICROMETER && requestedSymbol.equalsIgnoreCase("um"))
+                    || (unit == MIL && requestedSymbol.equalsIgnoreCase("thou"));
+            if (currentSymbol.equalsIgnoreCase(requestedSymbol) || isExtraSpelling) {
                 return unit;
             }
         }

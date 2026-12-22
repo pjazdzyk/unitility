@@ -79,6 +79,14 @@ public class Perimeter implements CalculableQuantity<DistanceUnit, Perimeter> {
         return new Perimeter(value, DistanceUnits.DATAMILE);
     }
 
+    public static Perimeter ofMicrometers(double value) {
+        return new Perimeter(value, DistanceUnits.MICROMETER);
+    }
+
+    public static Perimeter ofMils(double value) {
+        return new Perimeter(value, DistanceUnits.MIL);
+    }
+
     @Override
     public double getValue() {
         return value;
@@ -167,6 +175,14 @@ public class Perimeter implements CalculableQuantity<DistanceUnit, Perimeter> {
         return toUnit(DistanceUnits.DATAMILE);
     }
 
+    public Perimeter toMicrometer() {
+        return toUnit(DistanceUnits.MICROMETER);
+    }
+
+    public Perimeter toMil() {
+        return toUnit(DistanceUnits.MIL);
+    }
+
     // Get value in target unit
     public double getInMeters() {
         return getInUnit(DistanceUnits.METER);
@@ -214,6 +230,14 @@ public class Perimeter implements CalculableQuantity<DistanceUnit, Perimeter> {
 
     public double getInDataMiles() {
         return getInUnit(DistanceUnits.DATAMILE);
+    }
+
+    public double getInMicrometers() {
+        return getInUnit(DistanceUnits.MICROMETER);
+    }
+
+    public double getInMils() {
+        return getInUnit(DistanceUnits.MIL);
     }
 
     public static Perimeter of(PhysicalQuantity<? extends DistanceUnit> distanceType) {

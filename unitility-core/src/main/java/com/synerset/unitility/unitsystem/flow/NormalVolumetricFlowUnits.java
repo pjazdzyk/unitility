@@ -33,10 +33,13 @@ public enum NormalVolumetricFlowUnits implements NormalVolumetricFlowUnit {
 
     // Standard-referenced (15 °C) — carry the ideal-gas T-ratio 273.15/288.15 to the normal base.
     STANDARD_CUBIC_METERS_PER_HOUR("Sm³/h", UnitDefinitions.STANDARD_CUBIC_METER_PER_HOUR),
+    STANDARD_CUBIC_METERS_PER_MINUTE("Sm³/min", UnitDefinitions.STANDARD_CUBIC_METER_PER_MINUTE),
+    STANDARD_CUBIC_METERS_PER_SECOND("Sm³/s", UnitDefinitions.STANDARD_CUBIC_METER_PER_SECOND),
     STANDARD_LITERS_PER_MINUTE("slpm", UnitDefinitions.STANDARD_LITRE_PER_MINUTE),
 
     // Standard cubic foot (60 °F) — geometric ft³ + ideal-gas T-ratio 273.15/288.70556 to normal base.
-    STANDARD_CUBIC_FEET_PER_MINUTE("scfm", UnitDefinitions.STANDARD_CUBIC_FOOT_PER_MINUTE);
+    STANDARD_CUBIC_FEET_PER_MINUTE("scfm", UnitDefinitions.STANDARD_CUBIC_FOOT_PER_MINUTE),
+    STANDARD_CUBIC_FEET_PER_HOUR("scfh", UnitDefinitions.STANDARD_CUBIC_FOOT_PER_HOUR);
 
     private final String symbol;
     private final DoubleUnaryOperator toBaseConverter;
