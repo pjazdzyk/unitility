@@ -2,6 +2,7 @@ package com.synerset.unitility.unitsystem.common;
 
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
@@ -75,6 +76,7 @@ public enum VolumeUnits implements VolumeUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return CUBIC_METER;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
         for (VolumeUnit unit : values()) {
             if (hasMatchBeenFound(unit, requestedSymbol)) {

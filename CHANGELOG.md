@@ -44,6 +44,21 @@ A gauge unit (`psig`, `barg`) stays refused, because a unit never carries a refe
 stays refused, because it is a mass or a cooling power; and `therm` stays out, because its US and EC
 definitions differ.
 
+### Fixed
+
+- A unit symbol written with the wrong case of an SI prefix is now refused instead of being read as the wrong
+  unit by a factor of a billion. `mW` was read as `MW` and `mPa` as `MPa`, because power and pressure carry no
+  milli unit and the search that ignored letter case found the mega one. The same trap sat in the new `MWh`
+  and `MJ/kg`. A symbol is refused only when no unit has it as its exact symbol or alternative, it differs
+  from a supported symbol only in its first letter (`m` against `M`), and that letter is an SI prefix there:
+  the quantity also has the unit without it (`Pa` for `MPa`, `W` for `MW`, `Wh` for `MWh`, `J/kg` for `MJ/kg`,
+  `bar` for `mbar`, `m` for `mm`, `g` for `mg`). The message names both: `"mPa" is not a supported pressure
+  unit. Letter case decides here: m is milli, M is mega. Supported: "MPa".` An all-lower-case or all-upper-case
+  text (`mpa`, `mw`, `MBAR`, `mwh`) keeps its present reading, and `Mph`, `Min`, `Mi` and `Mil` stay readable,
+  because that first letter is not an SI prefix of those quantities. A pair where both spellings exist (`mJ`
+  and `MJ`, `mV` and `MV`) keeps both exact readings. The rule is one shared helper (`UnitPrefixCaseGuard`),
+  called by the parsing factory and by every unit enum's `fromSymbol`, so it holds on both paths.
+
 ## 5.3.1
 
 The first release on Maven Central to carry the 5.3.0 additions below, with one formatting fix.

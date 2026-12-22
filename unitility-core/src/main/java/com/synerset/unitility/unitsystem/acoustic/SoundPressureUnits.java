@@ -4,6 +4,7 @@ import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.thermodynamic.PressureUnit;
 import com.synerset.unitility.unitsystem.thermodynamic.PressureUnits;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
@@ -71,6 +72,7 @@ public enum SoundPressureUnits implements PressureUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return PASCAL;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
 
         for (SoundPressureUnits unit : values()) {

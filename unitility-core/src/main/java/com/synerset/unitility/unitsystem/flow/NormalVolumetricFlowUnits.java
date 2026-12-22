@@ -2,9 +2,11 @@ package com.synerset.unitility.unitsystem.flow;
 
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 /**
@@ -84,6 +86,7 @@ public enum NormalVolumetricFlowUnits implements NormalVolumetricFlowUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return NORMAL_CUBIC_METERS_PER_SECOND;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
         for (NormalVolumetricFlowUnit unit : values()) {
             String currentSymbol = unifySymbol(unit.getSymbol());

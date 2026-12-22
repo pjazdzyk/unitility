@@ -2,9 +2,11 @@ package com.synerset.unitility.unitsystem.thermodynamic;
 
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum MolarMassUnits implements MolarMassUnit {
@@ -55,6 +57,7 @@ public enum MolarMassUnits implements MolarMassUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return KILOGRAM_PER_MOLE;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
         for (MolarMassUnit unit : values()) {
             String currentSymbol = unifySymbol(unit.getSymbol());

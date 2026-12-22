@@ -1,8 +1,10 @@
 package com.synerset.unitility.unitsystem.oscillation;
 
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum FrequencyUnits implements FrequencyUnit {
@@ -56,6 +58,7 @@ public enum FrequencyUnits implements FrequencyUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return HERTZ;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String s = rawSymbol.trim().toLowerCase();
         for (FrequencyUnits unit : values()) {
             if (unit.getSymbol().toLowerCase().equals(s)) {

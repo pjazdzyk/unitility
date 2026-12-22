@@ -2,6 +2,7 @@ package com.synerset.unitility.unitsystem.thermodynamic;
 
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
@@ -101,6 +102,7 @@ public enum PressureUnits implements PressureUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return PASCAL;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
         for (PressureUnit unit : values()) {
             if (hasMatchBeenFound(unit, requestedSymbol)) {

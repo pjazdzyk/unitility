@@ -2,6 +2,7 @@ package com.synerset.unitility.unitsystem.electric;
 
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 
 import java.util.List;
@@ -67,6 +68,7 @@ public enum ResistanceUnits implements ResistanceUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return OHM;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
         for (ResistanceUnit unit : values()) {
             if (unifySymbol(unit.getSymbol()).equals(requestedSymbol)) {

@@ -2,9 +2,11 @@ package com.synerset.unitility.unitsystem.hydraulic;
 
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum FlowCoefficientUnits implements FlowCoefficientUnit {
@@ -57,6 +59,7 @@ public enum FlowCoefficientUnits implements FlowCoefficientUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return KV;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
         for (FlowCoefficientUnit unit : values()) {
             String currentSymbol = unifySymbol(unit.getSymbol());

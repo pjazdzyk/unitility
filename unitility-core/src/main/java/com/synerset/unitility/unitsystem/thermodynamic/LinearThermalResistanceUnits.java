@@ -4,7 +4,9 @@ import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 /**
@@ -68,6 +70,7 @@ public enum LinearThermalResistanceUnits implements LinearThermalResistanceUnit 
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return METER_KELVIN_PER_WATT;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
         for (LinearThermalResistanceUnits unit : values()) {
             String currentSymbol = unifySymbol(unit.getSymbol());

@@ -2,9 +2,11 @@ package com.synerset.unitility.unitsystem.common;
 
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum AngularVelocityUnits implements AngularVelocityUnit {
@@ -56,6 +58,7 @@ public enum AngularVelocityUnits implements AngularVelocityUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return AngularVelocityUnits.RADIANS_PER_SECOND;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
         for (AngularVelocityUnit unit : values()) {
             String currentSymbol = unifySymbol(unit.getSymbol());

@@ -2,9 +2,11 @@ package com.synerset.unitility.unitsystem.thermodynamic;
 
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum EnergyUnits implements EnergyUnit {
@@ -67,6 +69,7 @@ public enum EnergyUnits implements EnergyUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return JOULE;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         // The exact symbol first: MJ and mJ differ only by case, and the comparison below ignores it.
         for (EnergyUnit unit : values()) {
             if (unit.getSymbol().equals(rawSymbol.trim())) {

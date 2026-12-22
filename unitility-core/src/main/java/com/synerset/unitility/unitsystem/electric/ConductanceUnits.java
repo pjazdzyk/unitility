@@ -2,8 +2,10 @@ package com.synerset.unitility.unitsystem.electric;
 
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum ConductanceUnits implements ConductanceUnit {
@@ -58,6 +60,7 @@ public enum ConductanceUnits implements ConductanceUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return SIEMENS;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
         for (ConductanceUnit unit : values()) {
             String currentSymbol = unifySymbol(unit.getSymbol());

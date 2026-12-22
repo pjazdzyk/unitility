@@ -2,9 +2,11 @@ package com.synerset.unitility.unitsystem.thermodynamic;
 
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum HeatFluxUnits implements HeatFluxUnit {
@@ -57,6 +59,7 @@ public enum HeatFluxUnits implements HeatFluxUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return WATTS_PER_SQUARE_METER;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
         for (HeatFluxUnits unit : values()) {
             String currentSymbol = unifySymbol(unit.getSymbol());

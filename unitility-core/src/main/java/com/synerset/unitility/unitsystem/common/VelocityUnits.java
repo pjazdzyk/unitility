@@ -2,9 +2,11 @@ package com.synerset.unitility.unitsystem.common;
 
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum VelocityUnits implements VelocityUnit {
@@ -70,6 +72,7 @@ public enum VelocityUnits implements VelocityUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return METER_PER_SECOND;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
         for (VelocityUnit unit : values()) {
             String currentSymbol = unifySymbol(unit.getSymbol());

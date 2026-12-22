@@ -4,6 +4,7 @@ import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.thermodynamic.PowerUnit;
 import com.synerset.unitility.unitsystem.thermodynamic.PowerUnits;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
@@ -73,6 +74,7 @@ public enum SoundPowerUnits implements PowerUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return WATT;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
 
         for (SoundPowerUnits unit : values()) {

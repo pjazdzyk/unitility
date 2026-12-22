@@ -4,7 +4,9 @@ import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 /**
@@ -75,6 +77,7 @@ public enum SpecificFanPowerUnits implements SpecificFanPowerUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return WATT_PER_CUBIC_METER_PER_SECOND;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
         for (SpecificFanPowerUnit unit : values()) {
             String currentSymbol = unifySymbol(unit.getSymbol());

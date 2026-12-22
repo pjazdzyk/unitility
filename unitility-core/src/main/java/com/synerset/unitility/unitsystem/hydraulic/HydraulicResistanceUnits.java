@@ -2,9 +2,11 @@ package com.synerset.unitility.unitsystem.hydraulic;
 
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 /** Units of the quadratic loss coefficient K of a flow path, dp = K * mdot^2. */
@@ -63,6 +65,7 @@ public enum HydraulicResistanceUnits implements HydraulicResistanceUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return PASCAL_SECOND_SQUARED_PER_KILOGRAM_SQUARED;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
         for (HydraulicResistanceUnit unit : values()) {
             String currentSymbol = unifySymbol(unit.getSymbol());

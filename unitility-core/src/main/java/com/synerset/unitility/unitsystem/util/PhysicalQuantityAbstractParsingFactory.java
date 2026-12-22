@@ -84,6 +84,9 @@ public abstract class PhysicalQuantityAbstractParsingFactory implements Physical
         validateIfClassIsRegistered(targetClass);
         Optional<List<? extends Unit>> units = SupportedQuantitiesRegistry.getInstance().findUnitsByClass(targetClass);
         if (units.isPresent()) {
+            // Refuse a case-swapped SI prefix before any case-insensitive reading can take it for the
+            // wrong unit: mW as MW, mPa as MPa, a factor of a billion.
+            UnitPrefixCaseGuard.refuse(units.get(), writtenSymbol);
             Optional<? extends Unit> resolved = UnitSymbolResolver.resolve(units.get(), writtenSymbol);
             if (resolved.isPresent()) {
                 Q constructed = construct(targetClass, value, resolved.get());

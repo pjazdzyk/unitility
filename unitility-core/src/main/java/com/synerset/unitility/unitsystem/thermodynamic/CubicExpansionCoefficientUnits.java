@@ -2,9 +2,11 @@ package com.synerset.unitility.unitsystem.thermodynamic;
 
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum CubicExpansionCoefficientUnits implements CubicExpansionCoefficientUnit {
@@ -59,6 +61,7 @@ public enum CubicExpansionCoefficientUnits implements CubicExpansionCoefficientU
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return INVERSE_KELVIN;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
         for (CubicExpansionCoefficientUnit unit : values()) {
             String currentSymbol = unifySymbol(unit.getSymbol());

@@ -2,9 +2,11 @@ package com.synerset.unitility.unitsystem.flow;
 
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
+import com.synerset.unitility.unitsystem.util.UnitPrefixCaseGuard;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum MassFluxUnits implements MassFluxUnit {
@@ -58,6 +60,7 @@ public enum MassFluxUnits implements MassFluxUnit {
         if (rawSymbol == null || rawSymbol.isBlank()) {
             return KILOGRAM_PER_SQUARE_METER_SECOND;
         }
+        UnitPrefixCaseGuard.refuse(List.of(values()), rawSymbol);
         String requestedSymbol = unifySymbol(rawSymbol);
         for (MassFluxUnit unit : values()) {
             String currentSymbol = unifySymbol(unit.getSymbol());

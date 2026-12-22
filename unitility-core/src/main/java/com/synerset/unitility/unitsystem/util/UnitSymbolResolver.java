@@ -27,6 +27,11 @@ import java.util.Optional;
  *
  * <p>Anything else is left to the unit enum, which knows its own aliases ({@code degC}, {@code cfm}, {@code ohm}).
  * A pure kernel: units in, a unit or nothing out.
+ *
+ * <p>Before this resolver runs, {@link UnitPrefixCaseGuard} refuses a symbol that is not supported as written and
+ * differs from a supported symbol only in the case of its first letter, {@code m} against {@code M}, when that letter
+ * is an SI prefix of the quantity. Without it, {@code mW} and {@code mPa} would read as {@code MW} and {@code MPa}
+ * through the case-insensitive steps below.
  */
 public final class UnitSymbolResolver {
 
