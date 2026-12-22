@@ -5,6 +5,7 @@ import com.synerset.unitility.unitsystem.util.StringTransformer;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum PressureUnits implements PressureUnit {
@@ -26,27 +27,31 @@ public enum PressureUnits implements PressureUnit {
     // Conventional inch of mercury: 0.0254 m x 13595.1 kg/m^3 x 9.806 65 m/s^2 = 3386.388 6... Pa.
     INCH_OF_MERCURY("inHg", UnitDefinitions.INCH_OF_MERCURY_CONVENTIONAL),
     // Property-based units, p = rho * g_n * h: the density is a property at a stated temperature, not a definition.
-    // Water: NIST Chemistry WebBook densities at 1 atm (IAPWS-95), see UnitDefinitions.
-    METRE_OF_WATER_10("mH₂O_10", UnitDefinitions.METRE_OF_WATER_10C),
+    // Water: NIST Chemistry WebBook densities at 1 atm (IAPWS-95), see UnitDefinitions. The bare mH2O is the 10 °C
+    // metre, as it has always been read.
+    METRE_OF_WATER_10("mH₂O_10", UnitDefinitions.METRE_OF_WATER_10C, "mH2O"),
     METRE_OF_WATER_60("mH₂O_60", UnitDefinitions.METRE_OF_WATER_60C),
     METRE_OF_WATER_95("mH₂O_95", UnitDefinitions.METRE_OF_WATER_95C),
     // The inch of water is the conventional one, as in ventilation practice and in the inH₂O/100ft gradient:
-    // 0.0254 m × 9806.65 Pa/m = 249.08891 Pa, exactly.
-    INCH_OF_WATER("inH₂O", UnitDefinitions.INCH_OF_WATER),
+    // 0.0254 m × 9806.65 Pa/m = 249.08891 Pa, exactly. inWC and inWG are the water column and water gauge names
+    // of it in ventilation data.
+    INCH_OF_WATER("inH₂O", UnitDefinitions.INCH_OF_WATER, "inWC", "inWG"),
     // The property-based inch on the 10 °C water basis of mH₂O_10: 0.0254 m × 999.70247 kg/m³ × 9.80665 m/s² =
     // 249.014798... Pa. It is read only from its explicit symbol inH2O_10.
     INCH_OF_WATER_10("inH₂O_10", UnitDefinitions.INCH_OF_WATER_10C),
     // Conventional water columns: 12 conventional inches = 2989.066 92 Pa, and 1 conventional millimetre =
-    // 9.806 65 Pa. Read also from the water column and water gauge spellings ftWC/ftWG and mmWC/mmWG.
-    FOOT_OF_WATER("ftH₂O", UnitDefinitions.FOOT_OF_WATER),
-    MILLIMETRE_OF_WATER("mmH₂O", UnitDefinitions.MILLIMETRE_OF_WATER),
+    // 9.806 65 Pa. ftWC/ftWG and mmWC/mmWG are the water column and water gauge spellings.
+    FOOT_OF_WATER("ftH₂O", UnitDefinitions.FOOT_OF_WATER, "ftWC", "ftWG"),
+    MILLIMETRE_OF_WATER("mmH₂O", UnitDefinitions.MILLIMETRE_OF_WATER, "mmWC", "mmWG"),
     // Mercury: UNVERIFIED. No primary source for the density of mercury at 10, 60 or 95 °C was read, so these
     // factors are the 4.1.0 values, unchanged. NIST SP 811 fn 12: such units do not justify many digits anyway.
-    MILLIMETRE_OF_MERCURY_10("mmHg_10", UnitDefinitions.MILLIMETRE_OF_MERCURY_10C),
+    // The bare mmHg is the 10 °C millimetre, as it has always been read.
+    MILLIMETRE_OF_MERCURY_10("mmHg_10", UnitDefinitions.MILLIMETRE_OF_MERCURY_10C, "mmHg"),
     MILLIMETRE_OF_MERCURY_60("mmHg_60", UnitDefinitions.MILLIMETRE_OF_MERCURY_60C),
     MILLIMETRE_OF_MERCURY_95("mmHg_95", UnitDefinitions.MILLIMETRE_OF_MERCURY_95C);
 
     private final String symbol;
+    private final List<String> alternativeSymbols;
     private final DoubleUnaryOperator toBaseConverter;
     private final DoubleUnaryOperator fromBaseToUnitConverter;
 
@@ -55,19 +60,26 @@ public enum PressureUnits implements PressureUnit {
      * converters are built from that one number (see {@link LinearScale}), so the inverse cannot disagree
      * with the forward.
      */
-    PressureUnits(String symbol, double scaleToBase) {
-        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase));
+    PressureUnits(String symbol, double scaleToBase, String... alternativeSymbols) {
+        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase), List.of(alternativeSymbols));
     }
 
-    PressureUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter) {
+    PressureUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter,
+                  List<String> alternativeSymbols) {
         this.symbol = symbol;
         this.toBaseConverter = toBaseConverter;
         this.fromBaseToUnitConverter = fromBaseToUnitConverter;
+        this.alternativeSymbols = alternativeSymbols;
     }
 
     @Override
     public String getSymbol() {
         return symbol;
+    }
+
+    @Override
+    public List<String> getAlternativeSymbols() {
+        return alternativeSymbols;
     }
 
     @Override
@@ -106,37 +118,17 @@ public enum PressureUnits implements PressureUnit {
                 .toString();
     }
 
-    /** Water column and water gauge, the other names of the inch of water in ventilation data (inWC, inWG). */
-    private static boolean isInchOfWaterAlias(String requestedSymbol) {
-        return requestedSymbol.equalsIgnoreCase("inwc") || requestedSymbol.equalsIgnoreCase("inwg");
-    }
-
-    /** Water column and water gauge spellings of the conventional foot of water. */
-    private static boolean isFootOfWaterAlias(String requestedSymbol) {
-        return requestedSymbol.equalsIgnoreCase("ftwc") || requestedSymbol.equalsIgnoreCase("ftwg");
-    }
-
-    /** Water column and water gauge spellings of the conventional millimetre of water. */
-    private static boolean isMillimetreOfWaterAlias(String requestedSymbol) {
-        return requestedSymbol.equalsIgnoreCase("mmwc") || requestedSymbol.equalsIgnoreCase("mmwg");
-    }
-
+    /** The unit reads as the request when its own symbol or one of its alternative symbols does. */
     private static boolean hasMatchBeenFound(PressureUnit currentUnit, String requestedSymbol) {
-        String currentSymbol = unifySymbol(currentUnit.getSymbol());
-        if (currentUnit == PressureUnits.METRE_OF_WATER_10 || currentUnit == PressureUnits.MILLIMETRE_OF_MERCURY_10) {
-            String truncatedSymbol = currentSymbol.replace("10", "");
-            return truncatedSymbol.equalsIgnoreCase(requestedSymbol) || currentSymbol.equalsIgnoreCase(requestedSymbol);
+        if (unifySymbol(currentUnit.getSymbol()).equalsIgnoreCase(requestedSymbol)) {
+            return true;
         }
-        if (currentUnit == PressureUnits.INCH_OF_WATER) {
-            return currentSymbol.equalsIgnoreCase(requestedSymbol) || isInchOfWaterAlias(requestedSymbol);
+        for (String alternative : currentUnit.getAlternativeSymbols()) {
+            if (unifySymbol(alternative).equalsIgnoreCase(requestedSymbol)) {
+                return true;
+            }
         }
-        if (currentUnit == PressureUnits.FOOT_OF_WATER) {
-            return currentSymbol.equalsIgnoreCase(requestedSymbol) || isFootOfWaterAlias(requestedSymbol);
-        }
-        if (currentUnit == PressureUnits.MILLIMETRE_OF_WATER) {
-            return currentSymbol.equalsIgnoreCase(requestedSymbol) || isMillimetreOfWaterAlias(requestedSymbol);
-        }
-        return currentSymbol.equalsIgnoreCase(requestedSymbol);
+        return false;
     }
 
 }

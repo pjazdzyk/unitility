@@ -7,17 +7,21 @@ import com.synerset.unitility.unitsystem.util.StringTransformer;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum SoundPressureUnits implements PressureUnit {
     PASCAL("Pa", 1.0),
     // Non-linear, so it keeps explicit converters: a field level, L = 20 lg(p / p0) dB (NIST SP 811 Sec. 8.7),
     // with the reference pressure p0 = 20 µPa as declared (see UnitDefinitions).
+    // dba is a spelling of the decibel, from A-weighted sound data.
     DECIBEL("dB",
             db -> Math.pow(10.0, db / 20.0) * UnitDefinitions.SOUND_PRESSURE_REFERENCE,
-            pa -> 20.0 * Math.log10(pa / UnitDefinitions.SOUND_PRESSURE_REFERENCE));
+            pa -> 20.0 * Math.log10(pa / UnitDefinitions.SOUND_PRESSURE_REFERENCE),
+            List.of("dba"));
 
     private final String symbol;
+    private final List<String> alternativeSymbols;
     private final DoubleUnaryOperator toBaseConverter;
     private final DoubleUnaryOperator fromBaseToUnitConverter;
 
@@ -27,18 +31,25 @@ public enum SoundPressureUnits implements PressureUnit {
      * with the forward.
      */
     SoundPressureUnits(String symbol, double scaleToBase) {
-        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase));
+        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase), List.of());
     }
 
-    SoundPressureUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter) {
+    SoundPressureUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter,
+                       List<String> alternativeSymbols) {
         this.symbol = symbol;
         this.toBaseConverter = toBaseConverter;
         this.fromBaseToUnitConverter = fromBaseToUnitConverter;
+        this.alternativeSymbols = alternativeSymbols;
     }
 
     @Override
     public String getSymbol() {
         return symbol;
+    }
+
+    @Override
+    public List<String> getAlternativeSymbols() {
+        return alternativeSymbols;
     }
 
     @Override
@@ -63,9 +74,13 @@ public enum SoundPressureUnits implements PressureUnit {
         String requestedSymbol = unifySymbol(rawSymbol);
 
         for (SoundPressureUnits unit : values()) {
-            String currentSymbol = unifySymbol(unit.getSymbol());
-            if (currentSymbol.equalsIgnoreCase(requestedSymbol)) {
+            if (unifySymbol(unit.getSymbol()).equalsIgnoreCase(requestedSymbol)) {
                 return unit;
+            }
+            for (String alternative : unit.getAlternativeSymbols()) {
+                if (unifySymbol(alternative).equalsIgnoreCase(requestedSymbol)) {
+                    return unit;
+                }
             }
         }
         PressureUnit foundTargetUnit = PressureUnits.fromSymbol(requestedSymbol);
@@ -81,7 +96,6 @@ public enum SoundPressureUnits implements PressureUnit {
     private static String unifySymbol(String inputString) {
         return StringTransformer.of(inputString)
                 .trimLowerAndClean()
-                .replace("dba", "db")
                 .unifyAerialAndVol()
                 .toString();
     }

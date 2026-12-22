@@ -5,6 +5,7 @@ import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 import com.synerset.unitility.unitsystem.exceptions.UnitSystemParseException;
 import com.synerset.unitility.unitsystem.util.StringTransformer;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 /**
@@ -21,12 +22,14 @@ import java.util.function.DoubleUnaryOperator;
  */
 public enum TemperatureDifferenceUnits implements TemperatureDifferenceUnit {
 
-    KELVIN("K", 1.0),
+    // The word "kelvin" is read as the unit, as it always has been.
+    KELVIN("K", 1.0, "kelvin"),
     CELSIUS("°C", 1.0),
     FAHRENHEIT("°F", UnitDefinitions.FAHRENHEIT_DEGREE),
     RANKINE("°R", UnitDefinitions.FAHRENHEIT_DEGREE);
 
     private final String symbol;
+    private final List<String> alternativeSymbols;
     private final DoubleUnaryOperator toBaseConverter;
     private final DoubleUnaryOperator fromBaseToUnitConverter;
 
@@ -35,19 +38,26 @@ public enum TemperatureDifferenceUnits implements TemperatureDifferenceUnit {
      * converters are built from that one number (see {@link LinearScale}), so the inverse cannot disagree
      * with the forward.
      */
-    TemperatureDifferenceUnits(String symbol, double scaleToBase) {
-        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase));
+    TemperatureDifferenceUnits(String symbol, double scaleToBase, String... alternativeSymbols) {
+        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase), List.of(alternativeSymbols));
     }
 
-    TemperatureDifferenceUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter) {
+    TemperatureDifferenceUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter,
+       List<String> alternativeSymbols) {
         this.symbol = symbol;
         this.toBaseConverter = toBaseConverter;
         this.fromBaseToUnitConverter = fromBaseToUnitConverter;
+        this.alternativeSymbols = alternativeSymbols;
     }
 
     @Override
     public String getSymbol() {
         return symbol;
+    }
+
+    @Override
+    public List<String> getAlternativeSymbols() {
+        return alternativeSymbols;
     }
 
     @Override
@@ -71,9 +81,7 @@ public enum TemperatureDifferenceUnits implements TemperatureDifferenceUnit {
         }
         String requestedSymbol = unifySymbol(rawSymbol);
         for (TemperatureDifferenceUnit unit : values()) {
-            String currentSymbol = unifySymbol(unit.getSymbol());
-            boolean isKelvinWritten = unit == KELVIN && requestedSymbol.equals("kelvin");
-            if (currentSymbol.equalsIgnoreCase(requestedSymbol) || isKelvinWritten) {
+            if (hasMatchBeenFound(unit, requestedSymbol)) {
                 return unit;
             }
         }
@@ -88,4 +96,17 @@ public enum TemperatureDifferenceUnits implements TemperatureDifferenceUnit {
                 .toString();
     }
 
+
+    /** The unit reads as the request when its own symbol or one of its alternative symbols does. */
+    private static boolean hasMatchBeenFound(TemperatureDifferenceUnit unit, String requestedSymbol) {
+        if (unifySymbol(unit.getSymbol()).equalsIgnoreCase(requestedSymbol)) {
+            return true;
+        }
+        for (String alternative : unit.getAlternativeSymbols()) {
+            if (unifySymbol(alternative).equalsIgnoreCase(requestedSymbol)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

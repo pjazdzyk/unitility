@@ -35,6 +35,10 @@ factor of an existing unit changes, and `mH₂O` keeps its present meaning (the 
 - Volume (`VolumeUnits`): `in³`.
 - The shared distance units (`DistanceUnits`, so on `Distance`, `Length`, `Width`, `Height`, `Diameter`,
   `Thickness` and `Perimeter`): `µm` (read also from `um`) and `mil` (0.001 in, read also from `thou`).
+- `Unit.getAlternativeSymbols()`, the extra spellings a unit is read from beyond its own symbol (`inWC` for the
+  inch of water, `cfm` for the cubic foot per minute, and the rest). The symbol and every alternative are
+  declared once on the unit, and `fromSymbol` reads from the same list. Nothing serialises differently:
+  JSON, XML and database output carry the unit's own symbol, as before.
 
 A gauge unit (`psig`, `barg`) stays refused, because a unit never carries a reference pressure; a bare `ton`
 stays refused, because it is a mass or a cooling power; and `therm` stays out, because its US and EC

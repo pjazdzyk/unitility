@@ -5,6 +5,7 @@ import com.synerset.unitility.unitsystem.util.StringTransformer;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum DistanceUnits implements DistanceUnit {
@@ -20,12 +21,14 @@ public enum DistanceUnits implements DistanceUnit {
     YARD("yd", UnitDefinitions.YARD),
     DECAMETER("dam", 1.0E1),
     HECTOMETER("hm", 1.0E2),
-    MICROMETER("µm", 1.0E-6),
+    // um is the ASCII spelling of the micrometre.
+    MICROMETER("µm", 1.0E-6, "um"),
     // A mil (thou) is 0.001 inch, so 2.54 E-05 m exactly.
-    MIL("mil", UnitDefinitions.MIL),
+    MIL("mil", UnitDefinitions.MIL, "thou"),
     DATAMILE("datmi", UnitDefinitions.DATAMILE);
 
     private final String symbol;
+    private final List<String> alternativeSymbols;
     private final DoubleUnaryOperator toBaseConverter;
     private final DoubleUnaryOperator fromBaseToUnitConverter;
 
@@ -34,19 +37,26 @@ public enum DistanceUnits implements DistanceUnit {
      * converters are built from that one number (see {@link LinearScale}), so the inverse cannot disagree
      * with the forward.
      */
-    DistanceUnits(String symbol, double scaleToBase) {
-        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase));
+    DistanceUnits(String symbol, double scaleToBase, String... alternativeSymbols) {
+        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase), List.of(alternativeSymbols));
     }
 
-    DistanceUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter) {
+    DistanceUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter,
+       List<String> alternativeSymbols) {
         this.symbol = symbol;
         this.toBaseConverter = toBaseConverter;
         this.fromBaseToUnitConverter = fromBaseToUnitConverter;
+        this.alternativeSymbols = alternativeSymbols;
     }
 
     @Override
     public String getSymbol() {
         return symbol;
+    }
+
+    @Override
+    public List<String> getAlternativeSymbols() {
+        return alternativeSymbols;
     }
 
     @Override
@@ -69,12 +79,8 @@ public enum DistanceUnits implements DistanceUnit {
             return METER;
         }
         String requestedSymbol = unifySymbol(rawSymbol);
-        for (DistanceUnit unit : values()) {
-            String currentSymbol = unifySymbol(unit.getSymbol());
-            // um is the ASCII spelling of the micrometre, and thou the other name of the mil.
-            boolean isExtraSpelling = (unit == MICROMETER && requestedSymbol.equalsIgnoreCase("um"))
-                    || (unit == MIL && requestedSymbol.equalsIgnoreCase("thou"));
-            if (currentSymbol.equalsIgnoreCase(requestedSymbol) || isExtraSpelling) {
+        for (DistanceUnits unit : values()) {
+            if (hasMatchBeenFound(unit, requestedSymbol)) {
                 return unit;
             }
         }
@@ -92,4 +98,17 @@ public enum DistanceUnits implements DistanceUnit {
     }
 
 
+
+    /** The unit reads as the request when its own symbol or one of its alternative symbols does. */
+    private static boolean hasMatchBeenFound(DistanceUnits unit, String requestedSymbol) {
+        if (unifySymbol(unit.getSymbol()).equalsIgnoreCase(requestedSymbol)) {
+            return true;
+        }
+        for (String alternative : unit.getAlternativeSymbols()) {
+            if (unifySymbol(alternative).equalsIgnoreCase(requestedSymbol)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

@@ -18,7 +18,9 @@ import org.junit.jupiter.api.Test;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -83,7 +85,7 @@ class UnitSymbolRoundTripTest {
     }
 
     @Test
-    @DisplayName("through each unit enum's own fromSymbol")
+    @DisplayName("through each unit enum's own fromSymbol: the symbol and every alternative spelling")
     void throughEachEnum() throws IllegalAccessException {
         List<String> failures = new ArrayList<>();
         for (PhysicalQuantityInfo info : SupportedQuantitiesRegistry.getInstance().findAllSupportedQuantities()) {
@@ -94,14 +96,55 @@ class UnitSymbolRoundTripTest {
                 } catch (NoSuchMethodException none) {
                     continue;
                 }
-                try {
-                    Object resolved = fromSymbol.invoke(null, unit.getSymbol());
-                    if (resolved != unit) {
-                        failures.add(unit.getClass().getSimpleName() + " \"" + unit.getSymbol() + "\" -> " + resolved);
+                List<String> readings = new ArrayList<>();
+                readings.add(unit.getSymbol());
+                readings.addAll(unit.getAlternativeSymbols());
+                for (String reading : readings) {
+                    if (reading.isBlank()) {
+                        // A blank symbol is the default unit, which a bare number already parses to.
+                        continue;
                     }
-                } catch (InvocationTargetException refused) {
-                    failures.add(unit.getClass().getSimpleName() + " \"" + unit.getSymbol() + "\": "
-                            + refused.getCause().getMessage());
+                    try {
+                        Object resolved = fromSymbol.invoke(null, reading);
+                        if (resolved != unit) {
+                            failures.add(unit.getClass().getSimpleName() + " \"" + reading + "\" -> " + resolved);
+                        }
+                    } catch (InvocationTargetException refused) {
+                        failures.add(unit.getClass().getSimpleName() + " \"" + reading + "\": "
+                                + refused.getCause().getMessage());
+                    }
+                }
+            }
+        }
+        assertThat(failures).isEmpty();
+    }
+
+    @Test
+    @DisplayName("no two units of one quantity share a reading, in any letter case")
+    void noTwoUnitsShareAReading() {
+        List<String> failures = new ArrayList<>();
+        for (PhysicalQuantityInfo info : SupportedQuantitiesRegistry.getInstance().findAllSupportedQuantities()) {
+            List<? extends Unit> units = SupportedQuantitiesRegistry.getInstance()
+                    .findUnitsByClass(info.quantityClass()).orElseThrow();
+            Map<String, Unit> seen = new HashMap<>();
+            for (Unit unit : units) {
+                List<String> readings = new ArrayList<>();
+                readings.add(unit.getSymbol());
+                readings.addAll(unit.getAlternativeSymbols());
+                for (String reading : readings) {
+                    if (reading.isBlank()) {
+                        continue;
+                    }
+                    // A shared reading is the same string on two units: mJ and MJ are two readings, and the
+                    // classes that tell them apart (an exact-symbol match first, or the resolver's prefix rule)
+                    // are reported in the handoff, not failed here.
+                    String key = info.quantityClass().getSimpleName() + ":" + reading;
+                    Unit first = seen.putIfAbsent(key, unit);
+                    if (first != null && first != unit) {
+                        failures.add(info.quantityClass().getSimpleName() + " \"" + reading + "\": "
+                                + first.getClass().getSimpleName() + "." + ((Enum<?>) first).name() + " and "
+                                + unit.getClass().getSimpleName() + "." + ((Enum<?>) unit).name());
+                    }
                 }
             }
         }

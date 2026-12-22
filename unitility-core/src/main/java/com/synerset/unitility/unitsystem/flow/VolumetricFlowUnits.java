@@ -5,6 +5,7 @@ import com.synerset.unitility.unitsystem.util.StringTransformer;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum VolumetricFlowUnits implements VolumetricFlowUnit {
@@ -12,20 +13,25 @@ public enum VolumetricFlowUnits implements VolumetricFlowUnit {
     CUBIC_METERS_PER_SECOND("m³/s", 1.0),
     CUBIC_METERS_PER_MINUTE("m³/min", UnitDefinitions.PER_MINUTE),
     CUBIC_METERS_PER_HOUR("m³/h", UnitDefinitions.PER_HOUR),
-    CUBIC_FEET_PER_MINUTE("ft³/min", UnitDefinitions.CUBIC_FOOT_PER_MINUTE),
-    CUBIC_FEET_PER_SECOND("ft³/s", UnitDefinitions.CUBIC_FOOT_PER_SECOND),
-    CUBIC_FEET_PER_HOUR("ft³/h", UnitDefinitions.CUBIC_FOOT_PER_HOUR),
+    // cfm is the fan and duct practice spelling of the cubic foot per minute.
+    CUBIC_FEET_PER_MINUTE("ft³/min", UnitDefinitions.CUBIC_FOOT_PER_MINUTE, "cfm"),
+    // cfs and cfh are the cubic foot per second and per hour, the hydrology and ventilation spellings.
+    CUBIC_FEET_PER_SECOND("ft³/s", UnitDefinitions.CUBIC_FOOT_PER_SECOND, "cfs"),
+    CUBIC_FEET_PER_HOUR("ft³/h", UnitDefinitions.CUBIC_FOOT_PER_HOUR, "cfh"),
     LITRE_PER_SECOND("l/s", UnitDefinitions.LITRE),
     LITRE_PER_MINUTE("l/min", UnitDefinitions.LITRE_PER_MINUTE),
     LITRE_PER_HOUR("l/h", UnitDefinitions.LITRE_PER_HOUR),
     GALLONS_PER_SECOND_US("gal/s_US", UnitDefinitions.US_GALLON),
-    GALLONS_PER_MINUTE_US("gal/min_US", UnitDefinitions.US_GALLON_PER_MINUTE),
+    // gpm is the US gallon per minute, the unit the flow coefficient Cv is defined in. It is never the UK gallon.
+    GALLONS_PER_MINUTE_US("gal/min_US", UnitDefinitions.US_GALLON_PER_MINUTE, "gpm", "usgpm"),
     GALLONS_PER_HOUR_US("gal/h_US", UnitDefinitions.US_GALLON_PER_HOUR),
-    GALLONS_PER_SECOND_UK("gal/s_UK", UnitDefinitions.UK_GALLON),
-    GALLONS_PER_MINUTE_UK("gal/min_UK", UnitDefinitions.UK_GALLON_PER_MINUTE),
-    GALLONS_PER_HOUR_UK("gal/h_UK", UnitDefinitions.UK_GALLON_PER_HOUR);
+    // A bare gal/s, gal/min or gal/h stays the UK gallon, as before.
+    GALLONS_PER_SECOND_UK("gal/s_UK", UnitDefinitions.UK_GALLON, "gal/s"),
+    GALLONS_PER_MINUTE_UK("gal/min_UK", UnitDefinitions.UK_GALLON_PER_MINUTE, "gal/min"),
+    GALLONS_PER_HOUR_UK("gal/h_UK", UnitDefinitions.UK_GALLON_PER_HOUR, "gal/h");
 
     private final String symbol;
+    private final List<String> alternativeSymbols;
     private final DoubleUnaryOperator toBaseConverter;
     private final DoubleUnaryOperator fromBaseToUnitConverter;
 
@@ -34,19 +40,26 @@ public enum VolumetricFlowUnits implements VolumetricFlowUnit {
      * converters are built from that one number (see {@link LinearScale}), so the inverse cannot disagree
      * with the forward.
      */
-    VolumetricFlowUnits(String symbol, double scaleToBase) {
-        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase));
+    VolumetricFlowUnits(String symbol, double scaleToBase, String... alternativeSymbols) {
+        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase), List.of(alternativeSymbols));
     }
 
-    VolumetricFlowUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter) {
+    VolumetricFlowUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter,
+                        List<String> alternativeSymbols) {
         this.symbol = symbol;
         this.toBaseConverter = toBaseConverter;
         this.fromBaseToUnitConverter = fromBaseToUnitConverter;
+        this.alternativeSymbols = alternativeSymbols;
     }
 
     @Override
     public String getSymbol() {
         return symbol;
+    }
+
+    @Override
+    public List<String> getAlternativeSymbols() {
+        return alternativeSymbols;
     }
 
     @Override
@@ -87,31 +100,17 @@ public enum VolumetricFlowUnits implements VolumetricFlowUnit {
                 .toString();
     }
 
+    /** The unit reads as the request when its own symbol or one of its alternative symbols does. */
     private static boolean hasMatchBeenFound(VolumetricFlowUnit currentUnit, String requestedSymbol) {
-        String currentSymbol = unifySymbol(currentUnit.getSymbol());
-        if (currentUnit == VolumetricFlowUnits.GALLONS_PER_HOUR_UK || currentUnit == VolumetricFlowUnits.GALLONS_PER_MINUTE_UK
-            || currentUnit == VolumetricFlowUnits.GALLONS_PER_SECOND_UK) {
-            String truncatedSymbol = currentSymbol.replace("uk", "");
-            return truncatedSymbol.equalsIgnoreCase(requestedSymbol) || currentSymbol.equalsIgnoreCase(requestedSymbol);
+        if (unifySymbol(currentUnit.getSymbol()).equalsIgnoreCase(requestedSymbol)) {
+            return true;
         }
-        if (currentUnit == VolumetricFlowUnits.GALLONS_PER_MINUTE_US) {
-            // gpm is the US gallon per minute, the unit the flow coefficient Cv is defined in. It is never the UK gallon.
-            return currentSymbol.equalsIgnoreCase(requestedSymbol) || requestedSymbol.equalsIgnoreCase("gpm")
-                   || requestedSymbol.equalsIgnoreCase("usgpm");
+        for (String alternative : currentUnit.getAlternativeSymbols()) {
+            if (unifySymbol(alternative).equalsIgnoreCase(requestedSymbol)) {
+                return true;
+            }
         }
-        if (currentUnit == VolumetricFlowUnits.CUBIC_FEET_PER_MINUTE) {
-            // cfm is the cubic foot per minute, the fan and duct practice spelling.
-            return currentSymbol.equalsIgnoreCase(requestedSymbol) || requestedSymbol.equalsIgnoreCase("cfm");
-        }
-        if (currentUnit == VolumetricFlowUnits.CUBIC_FEET_PER_SECOND) {
-            // cfs is the cubic foot per second, the hydrology practice spelling.
-            return currentSymbol.equalsIgnoreCase(requestedSymbol) || requestedSymbol.equalsIgnoreCase("cfs");
-        }
-        if (currentUnit == VolumetricFlowUnits.CUBIC_FEET_PER_HOUR) {
-            // cfh is the cubic foot per hour.
-            return currentSymbol.equalsIgnoreCase(requestedSymbol) || requestedSymbol.equalsIgnoreCase("cfh");
-        }
-        return currentSymbol.equalsIgnoreCase(requestedSymbol);
+        return false;
     }
 
 

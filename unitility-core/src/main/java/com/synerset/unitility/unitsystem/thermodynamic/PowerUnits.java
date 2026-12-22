@@ -5,6 +5,7 @@ import com.synerset.unitility.unitsystem.util.StringTransformer;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum PowerUnits implements PowerUnit {
@@ -15,13 +16,14 @@ public enum PowerUnits implements PowerUnit {
     BTU_PER_HOUR("BTU/h", UnitDefinitions.BTU_PER_HOUR),
     HORSE_POWER("HP", UnitDefinitions.HORSEPOWER),
     // kBTU/h, read also from MBH, the thousand BTU per hour spelling of US heating data.
-    KILO_BTU_PER_HOUR("kBTU/h", UnitDefinitions.KILO_BTU_PER_HOUR),
+    KILO_BTU_PER_HOUR("kBTU/h", UnitDefinitions.KILO_BTU_PER_HOUR, "MBH"),
     // Ton of refrigeration: 12 000 Btu_IT/h = 3516.852 8... W. Read also from tonR and RT.
-    TON_OF_REFRIGERATION("TR", UnitDefinitions.TON_OF_REFRIGERATION),
+    TON_OF_REFRIGERATION("TR", UnitDefinitions.TON_OF_REFRIGERATION, "tonR", "RT"),
     // kcal/h: 1000 × calorie_IT per hour = 1.163 W exactly.
     KILOCALORIE_PER_HOUR("kcal/h", UnitDefinitions.KILOCALORIE_PER_HOUR);
 
     private final String symbol;
+    private final List<String> alternativeSymbols;
     private final DoubleUnaryOperator toBaseConverter;
     private final DoubleUnaryOperator fromBaseToUnitConverter;
 
@@ -30,19 +32,26 @@ public enum PowerUnits implements PowerUnit {
      * converters are built from that one number (see {@link LinearScale}), so the inverse cannot disagree
      * with the forward.
      */
-    PowerUnits(String symbol, double scaleToBase) {
-        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase));
+    PowerUnits(String symbol, double scaleToBase, String... alternativeSymbols) {
+        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase), List.of(alternativeSymbols));
     }
 
-    PowerUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter) {
+    PowerUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter,
+       List<String> alternativeSymbols) {
         this.symbol = symbol;
         this.toBaseConverter = toBaseConverter;
         this.fromBaseToUnitConverter = fromBaseToUnitConverter;
+        this.alternativeSymbols = alternativeSymbols;
     }
 
     @Override
     public String getSymbol() {
         return symbol;
+    }
+
+    @Override
+    public List<String> getAlternativeSymbols() {
+        return alternativeSymbols;
     }
 
     @Override
@@ -65,13 +74,8 @@ public enum PowerUnits implements PowerUnit {
             return WATT;
         }
         String requestedSymbol = unifySymbol(rawSymbol);
-        for (PowerUnit unit : values()) {
-            String currentSymbol = unifySymbol(unit.getSymbol());
-            // MBH is the thousand BTU per hour spelling, and tonR and RT the other names of the refrigeration ton.
-            boolean isExtraSpelling = (unit == KILO_BTU_PER_HOUR && requestedSymbol.equalsIgnoreCase("mbh"))
-                    || (unit == TON_OF_REFRIGERATION && (requestedSymbol.equalsIgnoreCase("tonr")
-                                                         || requestedSymbol.equalsIgnoreCase("rt")));
-            if (currentSymbol.equalsIgnoreCase(requestedSymbol) || isExtraSpelling) {
+        for (PowerUnits unit : values()) {
+            if (hasMatchBeenFound(unit, requestedSymbol)) {
                 return unit;
             }
         }
@@ -86,4 +90,17 @@ public enum PowerUnits implements PowerUnit {
                 .toString();
     }
 
+
+    /** The unit reads as the request when its own symbol or one of its alternative symbols does. */
+    private static boolean hasMatchBeenFound(PowerUnits unit, String requestedSymbol) {
+        if (unifySymbol(unit.getSymbol()).equalsIgnoreCase(requestedSymbol)) {
+            return true;
+        }
+        for (String alternative : unit.getAlternativeSymbols()) {
+            if (unifySymbol(alternative).equalsIgnoreCase(requestedSymbol)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

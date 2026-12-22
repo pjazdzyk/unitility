@@ -5,6 +5,7 @@ import com.synerset.unitility.unitsystem.util.StringTransformer;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum VolumeUnits implements VolumeUnit {
@@ -20,9 +21,11 @@ public enum VolumeUnits implements VolumeUnit {
     OUNCE("fl.oz", UnitDefinitions.US_FLUID_OUNCE),
     PINT("pt", UnitDefinitions.US_PINT),
     GALLON_US("gal_US", UnitDefinitions.US_GALLON),
-    GALLON_UK("gal_UK", UnitDefinitions.UK_GALLON);
+    // A bare gal stays the UK gallon, as before.
+    GALLON_UK("gal_UK", UnitDefinitions.UK_GALLON, "gal");
 
     private final String symbol;
+    private final List<String> alternativeSymbols;
     private final DoubleUnaryOperator toBaseConverter;
     private final DoubleUnaryOperator fromBaseToUnitConverter;
 
@@ -31,19 +34,26 @@ public enum VolumeUnits implements VolumeUnit {
      * converters are built from that one number (see {@link LinearScale}), so the inverse cannot disagree
      * with the forward.
      */
-    VolumeUnits(String symbol, double scaleToBase) {
-        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase));
+    VolumeUnits(String symbol, double scaleToBase, String... alternativeSymbols) {
+        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase), List.of(alternativeSymbols));
     }
 
-    VolumeUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter) {
+    VolumeUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter,
+                List<String> alternativeSymbols) {
         this.symbol = symbol;
         this.toBaseConverter = toBaseConverter;
         this.fromBaseToUnitConverter = fromBaseToUnitConverter;
+        this.alternativeSymbols = alternativeSymbols;
     }
 
     @Override
     public String getSymbol() {
         return symbol;
+    }
+
+    @Override
+    public List<String> getAlternativeSymbols() {
+        return alternativeSymbols;
     }
 
     @Override
@@ -83,13 +93,17 @@ public enum VolumeUnits implements VolumeUnit {
                 .toString();
     }
 
+    /** The unit reads as the request when its own symbol or one of its alternative symbols does. */
     private static boolean hasMatchBeenFound(VolumeUnit currentUnit, String requestedSymbol) {
-        String currentSymbol = unifySymbol(currentUnit.getSymbol());
-        if (currentUnit == VolumeUnits.GALLON_UK) {
-            String truncatedSymbol = currentSymbol.replace("uk", "");
-            return truncatedSymbol.equalsIgnoreCase(requestedSymbol) || currentSymbol.equalsIgnoreCase(requestedSymbol);
+        if (unifySymbol(currentUnit.getSymbol()).equalsIgnoreCase(requestedSymbol)) {
+            return true;
         }
-        return currentSymbol.equalsIgnoreCase(requestedSymbol);
+        for (String alternative : currentUnit.getAlternativeSymbols()) {
+            if (unifySymbol(alternative).equalsIgnoreCase(requestedSymbol)) {
+                return true;
+            }
+        }
+        return false;
     }
 
 }

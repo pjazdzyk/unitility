@@ -5,6 +5,7 @@ import com.synerset.unitility.unitsystem.util.StringTransformer;
 import com.synerset.unitility.unitsystem.definitions.LinearScale;
 import com.synerset.unitility.unitsystem.definitions.UnitDefinitions;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public enum MassFlowUnits implements MassFlowUnit {
@@ -13,12 +14,14 @@ public enum MassFlowUnits implements MassFlowUnit {
     KILOGRAM_PER_HOUR("kg/h", UnitDefinitions.PER_HOUR),
     KILOGRAM_PER_MINUTE("kg/min", UnitDefinitions.PER_MINUTE),
     TONNE_PER_HOUR("t/h", UnitDefinitions.TONNE_PER_HOUR),
-    POUND_PER_SECOND("lb/s", UnitDefinitions.POUND),
-    POUND_PER_MINUTE("lb/min", UnitDefinitions.POUND_PER_MINUTE),
-    POUND_PER_HOUR("lb/h", UnitDefinitions.POUND_PER_HOUR),
+    // The pound is written lbm in engineering data, and pounds per hour is written pph.
+    POUND_PER_SECOND("lb/s", UnitDefinitions.POUND, "lbm/s"),
+    POUND_PER_MINUTE("lb/min", UnitDefinitions.POUND_PER_MINUTE, "lbm/min"),
+    POUND_PER_HOUR("lb/h", UnitDefinitions.POUND_PER_HOUR, "lbm/h", "pph"),
     GRAM_PER_SECOND("g/s", 1.0E-3);
 
     private final String symbol;
+    private final List<String> alternativeSymbols;
     private final DoubleUnaryOperator toBaseConverter;
     private final DoubleUnaryOperator fromBaseToUnitConverter;
 
@@ -27,19 +30,26 @@ public enum MassFlowUnits implements MassFlowUnit {
      * converters are built from that one number (see {@link LinearScale}), so the inverse cannot disagree
      * with the forward.
      */
-    MassFlowUnits(String symbol, double scaleToBase) {
-        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase));
+    MassFlowUnits(String symbol, double scaleToBase, String... alternativeSymbols) {
+        this(symbol, LinearScale.toBase(scaleToBase), LinearScale.fromBase(scaleToBase), List.of(alternativeSymbols));
     }
 
-    MassFlowUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter) {
+    MassFlowUnits(String symbol, DoubleUnaryOperator toBaseConverter, DoubleUnaryOperator fromBaseToUnitConverter,
+       List<String> alternativeSymbols) {
         this.symbol = symbol;
         this.toBaseConverter = toBaseConverter;
         this.fromBaseToUnitConverter = fromBaseToUnitConverter;
+        this.alternativeSymbols = alternativeSymbols;
     }
 
     @Override
     public String getSymbol() {
         return symbol;
+    }
+
+    @Override
+    public List<String> getAlternativeSymbols() {
+        return alternativeSymbols;
     }
 
     @Override
@@ -62,15 +72,8 @@ public enum MassFlowUnits implements MassFlowUnit {
             return KILOGRAM_PER_SECOND;
         }
         String requestedSymbol = unifySymbol(rawSymbol);
-        for (MassFlowUnit unit : values()) {
-            String currentSymbol = unifySymbol(unit.getSymbol());
-            // The pound is written lbm in engineering data, and pounds per hour is written pph. The comparison is
-            // against the unified symbol, in which "/" has become "p".
-            boolean isPoundSpelling = (unit == POUND_PER_SECOND && requestedSymbol.equalsIgnoreCase("lbmps"))
-                    || (unit == POUND_PER_MINUTE && requestedSymbol.equalsIgnoreCase("lbmpmin"))
-                    || (unit == POUND_PER_HOUR && (requestedSymbol.equalsIgnoreCase("lbmph")
-                                                   || requestedSymbol.equalsIgnoreCase("pph")));
-            if (currentSymbol.equalsIgnoreCase(requestedSymbol) || isPoundSpelling) {
+        for (MassFlowUnits unit : values()) {
+            if (hasMatchBeenFound(unit, requestedSymbol)) {
                 return unit;
             }
         }
@@ -86,4 +89,17 @@ public enum MassFlowUnits implements MassFlowUnit {
     }
 
 
+
+    /** The unit reads as the request when its own symbol or one of its alternative symbols does. */
+    private static boolean hasMatchBeenFound(MassFlowUnits unit, String requestedSymbol) {
+        if (unifySymbol(unit.getSymbol()).equalsIgnoreCase(requestedSymbol)) {
+            return true;
+        }
+        for (String alternative : unit.getAlternativeSymbols()) {
+            if (unifySymbol(alternative).equalsIgnoreCase(requestedSymbol)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
